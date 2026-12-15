@@ -14,7 +14,9 @@ try:
 except ImportError:
     _SHAPELY_AVAILABLE = False
 
-from .layers import apply_role, ensure_layer, insert_layer, layer_name
+from . import layer_styles
+from .layers import (apply_role, ensure_layer, ensure_linetype, insert_layer,
+                     layer_name)
 from .dxf_template import (
     _make_text_styles_annotative,
     _populate_scale_list,
@@ -65,6 +67,20 @@ _CULL_EXEMPT_LAYER_PREFIX = "IfcAnnotation"
 # as a fraction of the frame's larger side. The frame comes from the camera's
 # own body, so content hugging the border can land marginally outside it.
 _CULL_MARGIN_FRACTION = 0.02
+
+
+def _apply_layer_styles(doc, msp, table, path):
+    """Style the layers from the table, and hand entity colour to the layer.
+
+    Only the colour moves to the layer: lineweight and linetype stay on the
+    entity so the drawing role survives -- see core/layer_styles.
+    """
+    if not table:
+        return
+    n_layers = layer_styles.apply_to_document(doc, table, ensure_linetype)
+    n_entities = layer_styles.set_entities_bylayer(msp)
+    print(f"  Layers     : {n_layers} styled from "
+          f"{os.path.basename(str(path))}, {n_entities} entities set BYLAYER")
 
 
 def _purge_orphan_dimension_blocks(doc):
@@ -216,7 +232,7 @@ def _write_dxf(output_path, block_defs, block_order, block_inserts,
                wall_layer_polys=None, wall_subdivision_lines=None,
                direct_entities=None, section_patch_union=None,
                unit_scale=1.0, drawing_size=None, drawing_pset=None,
-               clip_frame=None):
+               clip_frame=None, layer_table=None, layer_table_path=None):
     """Write all collected drawing data to a DXF file using ezdxf.
 
     When template_path is provided the document is cloned from the template
@@ -234,7 +250,7 @@ def _write_dxf(output_path, block_defs, block_order, block_inserts,
                    don't match a reusable type symbol, drawn straight onto
                    their IfcClass layer.
     flat_edges:    [(p0, p1, layer, role), ...]
-    wall_polys_by_key: {(ifc_class, material, role, z_top) ->
+    wall_polys_by_key: {(ifc_class, layer, material, role, z_top) ->
                    [(shapely Polygon, gid), ...]} -- `material` is None unless
                    the caller asked to fuse per material, in which case touching
                    walls of different materials stay separate groups.
@@ -394,7 +410,8 @@ def _write_dxf(output_path, block_defs, block_order, block_inserts,
     # fused into it (a merged run of walls legitimately lists several), so the
     # written outline/hatch entities can carry their IFC identity as XDATA.
     wall_geom_groups = []
-    for (ifc_class, _material, role, z_top), poly_gids in wall_polys_by_key.items():
+    for (ifc_class, base_layer, _material, role, z_top), poly_gids in \
+            wall_polys_by_key.items():
         if not poly_gids:
             continue
         polys = [p for p, _g in poly_gids]
@@ -405,8 +422,8 @@ def _write_dxf(output_path, block_defs, block_order, block_inserts,
             merged = polys[0] if len(polys) == 1 else None
         if merged is None:
             continue
-        outline_layer = layer_name(ifc_class)
-        hatch_layer   = layer_name(ifc_class, "hatch")
+        outline_layer = layer_name(base_layer)
+        hatch_layer   = layer_name(base_layer, "hatch")
         merged_polys = list(merged.geoms) if merged.geom_type == 'MultiPolygon' else [merged]
         geoms = []
         for g in merged_polys:
@@ -482,7 +499,7 @@ def _write_dxf(output_path, block_defs, block_order, block_inserts,
     if wall_layer_polys:
         decomposed_keys = {
             (ifc_class, role, z_top)
-            for (ifc_class, _mat_name, role, z_top) in wall_layer_polys.keys()
+            for (ifc_class, _base, _mat_name, role, z_top) in wall_layer_polys.keys()
         }
 
     def _write_hatch(msp, hatch_layer, ifc_class, geoms):
@@ -518,7 +535,8 @@ def _write_dxf(output_path, block_defs, block_order, block_inserts,
     # Material names are arbitrary, so these layers are created on the fly and
     # coloured by material keyword (unless the template already declares one).
     if wall_layer_polys:
-        for (ifc_class, mat_name, role, _z_top), polys in wall_layer_polys.items():
+        for (ifc_class, base_layer, mat_name, role, _z_top), polys in \
+                wall_layer_polys.items():
             if role != "section" or not polys:
                 continue
             try:
@@ -528,7 +546,7 @@ def _write_dxf(output_path, block_defs, block_order, block_inserts,
                 merged = polys[0] if len(polys) == 1 else None
             if merged is None:
                 continue
-            hatch_layer = layer_name(ifc_class, "hatch", material=mat_name)
+            hatch_layer = layer_name(base_layer, "hatch", material=mat_name)
             ensure_layer(doc, hatch_layer, "hatch", material=mat_name)
             # Material-layer strips carry no per-element gid (a strip may span
             # several fused walls) -- no XDATA on these.
@@ -626,6 +644,12 @@ def _write_dxf(output_path, block_defs, block_order, block_inserts,
                                      current_scale_handle, unit_scale, drawing_pset)
         _write_text_annotations(msp, doc, annotations, cam_inv_np, scale_factor,
                                 current_scale_handle, unit_scale)
+
+    # Layer styling, from the user's own table -- see core/layer_styles. After
+    # every bucket, so per-material hatch layers (named only once their
+    # geometry is in) are styled too.
+    if layer_table:
+        _apply_layer_styles(doc, msp, layer_table, layer_table_path)
 
     # Stray geometry past the drawing frame, and the blown-out saved view that
     # comes with it -- see _cull_outside_the_drawing.

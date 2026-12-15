@@ -50,6 +50,24 @@ def _get_target_view(drawing):
 # Blender operator classes
 # ---------------------------------------------------------------------------
 
+
+def _load_layer_table(path):
+    """Load the layer table at `path`, or None.
+
+    A missing or unreadable table is reported and the export goes on with the
+    bare IFC class as the layer, rather than failing outright over a CSV.
+    """
+    if not path:
+        return None
+    try:
+        from .core.layer_styles import load_table
+
+        return load_table(path) or None
+    except Exception as exc:
+        print(f"  Layers     : could not read {os.path.basename(str(path))} "
+              f"({type(exc).__name__}) — using the IFC class as the layer")
+        return None
+
 class ExportDrawingToDxfOperator(bpy.types.Operator):
     """Export the active Bonsai drawing to DXF (ezdxf, pure Python)."""
 
@@ -154,6 +172,17 @@ class ExportDrawingToDxfOperator(bpy.types.Operator):
             template_path = None
 
         props = context.scene.ifc_dxf
+        from . import get_layer_table_path
+        chosen = props.layer_table_path or ""
+        layer_table_path = None
+        if props.use_layer_table:
+            layer_table_path = (bpy.path.abspath(chosen) if chosen
+                                else get_layer_table_path())
+        layer_table = _load_layer_table(layer_table_path)
+        if layer_table_path and not layer_table:
+            self.report({"WARNING"},
+                        f"No usable rows in {os.path.basename(layer_table_path)}; "
+                        f"layers keep the IFC class name")
         try:
             if props.export_method == "ACCURATE":
                 export_drawing_accurate(
@@ -161,6 +190,8 @@ class ExportDrawingToDxfOperator(bpy.types.Operator):
                     template_path=template_path,
                     crease_angle_deg=props.mesh_crease_angle,
                     fuse_by_material=props.fuse_by_material,
+                    layer_table=layer_table,
+                    layer_table_path=layer_table_path,
                 )
             else:
                 export_drawing_approximate(
@@ -170,6 +201,8 @@ class ExportDrawingToDxfOperator(bpy.types.Operator):
                     crease_angle_deg=props.mesh_crease_angle,
                     export_material_layers=props.export_material_layers,
                     fuse_by_material=props.fuse_by_material,
+                    layer_table=layer_table,
+                    layer_table_path=layer_table_path,
                 )
         except Exception as exc:
             self.report({"ERROR"}, f"DXF export failed: {exc}")
@@ -224,6 +257,30 @@ class SelectDxfTemplateOperator(bpy.types.Operator):
         return {"FINISHED"}
 
 
+class SelectLayerTableOperator(bpy.types.Operator):
+    """Pick the CSV that maps elements to layers and styles those layers."""
+
+    bl_idname = "bim.select_layer_table"
+    bl_label = "Select Layer Table CSV"
+    bl_options = {"REGISTER", "UNDO"}
+
+    filepath: bpy.props.StringProperty(subtype="FILE_PATH")
+    filter_glob: bpy.props.StringProperty(default="*.csv;*.CSV", options={"HIDDEN"})
+
+    def invoke(self, context, event):
+        current = bpy.path.abspath(context.scene.ifc_dxf.layer_table_path or "")
+        if not current:
+            from . import get_layer_table_path
+            current = get_layer_table_path() or ""
+        self.filepath = current
+        context.window_manager.fileselect_add(self)
+        return {"RUNNING_MODAL"}
+
+    def execute(self, context):
+        context.scene.ifc_dxf.layer_table_path = self.filepath
+        return {"FINISHED"}
+
+
 class IfcDxfProperties(bpy.types.PropertyGroup):
     export_method: bpy.props.EnumProperty(
         name="Method",
@@ -256,6 +313,26 @@ class IfcDxfProperties(bpy.types.PropertyGroup):
         subtype="FILE_PATH",
         default="",
     )
+    use_layer_table: bpy.props.BoolProperty(
+        name="Use Layer Table",
+        description=(
+            "Put elements on the layers the table names (by IFC class and "
+            "PredefinedType), style those layers from it, and draw entities "
+            "BYLAYER so objects take their layer's colour. Off uses the bare "
+            "IFC class as the layer and the per-role entity colours"
+        ),
+        default=True,
+    )
+    layer_table_path: bpy.props.StringProperty(
+        name="Layer Table",
+        description=(
+            "CSV mapping (IFC class, PredefinedType) to a layer name, with that "
+            "layer's colour, linetype and lineweight. Leave blank to use the "
+            "one bundled with the add-on"
+        ),
+        subtype="FILE_PATH",
+        default="",
+    )
     mesh_crease_angle: bpy.props.FloatProperty(
         name="Mesh Crease Angle",
         description="Minimum dihedral angle (degrees) between adjacent faces to draw a shared edge in tessellated meshes",
@@ -280,4 +357,5 @@ class IfcDxfProperties(bpy.types.PropertyGroup):
     )
 
 
-classes = [IfcDxfProperties, SelectDxfTemplateOperator, ExportDrawingToDxfOperator]
+classes = [IfcDxfProperties, SelectDxfTemplateOperator, SelectLayerTableOperator,
+           ExportDrawingToDxfOperator]

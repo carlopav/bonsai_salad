@@ -7,6 +7,11 @@ Two orthogonal dimensions, deliberately kept apart:
 - the **entity style** says *how it prints* -- cut / viewed / overhead, written
   explicitly on the entity (colour, linetype, lineweight), not BYLAYER.
 
+Colour is the exception once a colour file is in use: ``core/layer_styles``
+gives each layer its own colour and clears the entity colours back to BYLAYER,
+so an object shows its layer's colour and the role survives in the lineweight
+and linetype that ``apply_role`` also set.
+
 Encoding both in the layer name (the old ``IfcWall_Section`` / ``IfcWall_View``
 scheme) needed the cartesian product of classes x roles in the template; every
 combination the template missed produced entities on an undeclared layer, drawn

@@ -192,6 +192,65 @@ Two orthogonal dimensions (`core/layers.py`), deliberately kept apart:
 | `view` | 1 | Continuous | 0.09 | viewed linework, footprints |
 | `overhead` | 2 | Dashed | 0.09 | elements above the cut plane |
 
+#### The layer table (`templates/layer_styles.csv`)
+
+One editable CSV answers two questions, keyed on the IFC class and its
+PredefinedType: **which layer** an element lands on, and **how that layer
+looks**. See [`core/layer_styles.py`](core/layer_styles.py).
+
+```csv
+ifc_class,predefined_type,layer,color,linetype,lineweight,notes
+IfcWall,,,30,Continuous,0.25,
+IfcWall,MOVABLE,A-WALL-TEMP,32,Dashed,0.18,demountable partitions
+IfcSlab,ROOF,A-ROOF,231,Continuous,0.25,
+```
+
+- `ifc_class` — required. `predefined_type` blank is the class's default row;
+  a row with a type is used only by elements of that type and beats the blank
+  row. A class with no row keeps the bare class name as its layer.
+- `layer` — your office's convention: `A-WALL-TEMP`, `S-COLS`, anything.
+  **Leave it blank and the layer is named after the IFC class**, which is why
+  most rows in the bundled file have nothing in this column — they exist only
+  to style the class's own layer, and repeating the name invites typos.
+- `color` — ACI 1–255, or hex RGB such as `#4C9BE8`. `0` (BYBLOCK) and `256`
+  (BYLAYER) are rejected: a layer cannot carry either.
+- `linetype` — `Continuous`, `Dashed`, or any linetype the template defines.
+- `lineweight` — **millimetres**, snapped to the nearest weight DXF allows.
+  Blank leaves the layer's existing weight alone.
+
+Rows are sorted by IFC class, each class's typed rows under its default row.
+The bundled file seeds 49 layers with distinct colours and is meant to be
+overwritten — a legible starting point, not a standard. It is generated from
+`layer_styles.SEED_LAYERS`, and tests fail if the two drift or if the sort
+order breaks.
+
+The file itself is plain CSV with no commentary;
+[`templates/readme.md`](templates/readme.md) documents both it and the DXF
+templates.
+
+**What the layer owns, and what it does not.** Entities are written with their
+colour BYLAYER, so an object shows its layer's colour. Lineweight and linetype
+stay *on the entity* for the drawing role — cut heavy, viewed light, overhead
+dashed — because all three roles share one layer and a plan is unreadable
+without a heavy cut line. So the table's linetype and lineweight are the
+layer's own defaults: what block symbols, hatches and annotations draw with,
+those being BYLAYER already.
+
+**Derived layers follow the mapped name** — a movable wall draws on
+`A-WALL-TEMP` and its hatch on `A-WALL-TEMP_Hatches` — but keep their own
+styling, so hatch colour still comes from the material. Give one a row of its
+own to override that.
+
+**Which PredefinedType counts.** The occurrence's own value wins when it says
+something; otherwise the type's, via `ifcopenshell.util.element.get_predefined_type`.
+That helper alone considers the *type* first, which would layer a wall
+explicitly marked MOVABLE under a SOLIDWALL type as SOLIDWALL — see
+`ifc_query.predefined_type_for`.
+
+Pick a different file in the DXF Export panel, or pass `--layer-table FILE`.
+Untick **Use Layer Table** (or pass `--no-layer-table`) to go back to bare
+class layers and the per-role entity colours above.
+
 **BLOCKs are the exception: they are always BYLAYER.** A symbol placed as an
 INSERT carries *no* explicit colour, linetype or lineweight — its content stays
 BYBLOCK and the INSERT reads everything from its layer. A symbol whose role is

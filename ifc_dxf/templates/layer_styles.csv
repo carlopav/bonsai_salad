@@ -1,0 +1,50 @@
+ifc_class,predefined_type,layer,color,linetype,lineweight,notes
+IfcAnnotation_Dimension,,,3,Continuous,0.13,dimensions
+IfcAnnotation_Text,,,7,Continuous,0.13,text + tags
+IfcBeam,,,40,Continuous,0.25,
+IfcBuildingElementPart,,,250,Continuous,0.13,
+IfcBuildingElementProxy,,,253,Continuous,0.18,anything unclassified
+IfcCableCarrierSegment,,,66,Continuous,0.18,
+IfcChimney,,,34,Continuous,0.18,
+IfcColumn,,,20,Continuous,0.35,
+IfcColumn,COLUMN,S-COLS,21,Continuous,0.35,example: structural columns
+IfcCovering,,,6,Continuous,0.13,
+IfcCovering,CEILING,A-CLNG,252,Continuous,0.13,example: ceilings
+IfcCurtainWall,,,140,Continuous,0.25,
+IfcDistributionElement,,,60,Continuous,0.18,
+IfcDoor,,,4,Continuous,0.18,
+IfcDuctSegment,,,62,Continuous,0.18,
+IfcElementAssembly,,,180,Continuous,0.25,
+IfcFlowController,,,58,Continuous,0.18,
+IfcFlowFitting,,,56,Continuous,0.18,
+IfcFlowSegment,,,54,Continuous,0.18,
+IfcFlowTerminal,,,51,Continuous,0.18,
+IfcFooting,,,18,Dashed,0.25,below grade
+IfcFurniture,,,210,Continuous,0.13,
+IfcGeographicElement,,,96,Continuous,0.13,
+IfcLightFixture,,,2,Continuous,0.18,
+IfcMember,,,50,Continuous,0.25,
+IfcPile,,,16,Dashed,0.25,below grade
+IfcPipeSegment,,,64,Continuous,0.18,
+IfcPlate,,,150,Continuous,0.18,
+IfcRailing,,,90,Continuous,0.13,
+IfcRamp,,,110,Continuous,0.18,
+IfcRampFlight,,,112,Continuous,0.18,
+IfcRoof,,,230,Continuous,0.25,
+IfcSanitaryTerminal,,,191,Continuous,0.13,
+IfcShadingDevice,,,170,Continuous,0.13,
+IfcSite,,,94,Continuous,0.13,
+IfcSlab,,,8,Continuous,0.25,
+IfcSlab,FLOOR,A-FLOR-SLAB,9,Continuous,0.25,example: floor slabs
+IfcSlab,ROOF,A-ROOF,231,Continuous,0.25,example: roof slabs
+IfcSpace,,,130,Continuous,0.13,not plotted
+IfcSpatialZone,,,134,Continuous,0.13,not plotted
+IfcStair,,,100,Continuous,0.18,
+IfcStairFlight,,,102,Continuous,0.18,
+IfcSystemFurnitureElement,,,212,Continuous,0.13,
+IfcTransportElement,,,220,Continuous,0.18,
+IfcWall,,,30,Continuous,0.25,
+IfcWall,MOVABLE,A-WALL-TEMP,32,Dashed,0.18,example: demountable partitions
+IfcWall,PARTITIONING,A-WALL-PRHT,33,Continuous,0.18,example: partial-height partitions
+IfcWallStandardCase,,,31,Continuous,0.25,"legacy class, same fabric as IfcWall"
+IfcWindow,,,5,Continuous,0.18,
