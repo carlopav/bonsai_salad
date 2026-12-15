@@ -36,6 +36,13 @@ def get_template_path() -> str | None:
     return candidate if os.path.isfile(candidate) else None
 
 
+def get_layer_table_path() -> str | None:
+    """Return the absolute path to the bundled layer_styles.csv."""
+    from .core.layer_styles import bundled_path
+
+    return bundled_path()
+
+
 def register():
     class_register()
     bpy.types.Scene.ifc_dxf = bpy.props.PointerProperty(type=IfcDxfProperties)

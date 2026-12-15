@@ -19,6 +19,7 @@ from ..camera import (
     camera_body_local_extents,
 )
 from ..ifc_query import (
+    layer_for_element,
     find_plan_repr,
     is_mapped_repr,
     get_material_key,
@@ -49,7 +50,8 @@ from ..units import project_unit_scale
 ElementRecord = namedtuple("ElementRecord", [
     "element",    # IFC element
     "bucket",     # "A", "B", "C"
-    "layer",      # DXF layer = the IFC class ("IfcWindow", "IfcWall", ...)
+    "layer",      # DXF layer: the IFC class, or what the layer table maps
+                  # (class, PredefinedType) to -- see ifc_query.layer_for_element
     "role",       # drawing role: "section" | "view" | "overhead" (core/layers.py)
     "plan_repr",  # IfcShapeRepresentation (Bucket A only, else None)
     "from_type",  # bool: repr inherited from type -> shared block name
@@ -61,7 +63,7 @@ ElementRecord = namedtuple("ElementRecord", [
 # ---------------------------------------------------------------------------
 
 def classify_elements(elements, cut_z, col_major, cam_dir, target_view,
-                      floor_slabs, section_classes):
+                      floor_slabs, section_classes, layer_table=None):
     """Classify every element into a bucket, its DXF layer and drawing role.
 
     All classification rules live here; no geometry is extracted.
@@ -102,7 +104,8 @@ def classify_elements(elements, cut_z, col_major, cam_dir, target_view,
                     if filling is not None:
                         overhead_ids.add(filling.id())
 
-        records.append(ElementRecord(elem, "B", cls, role, None, False))
+        records.append(ElementRecord(
+            elem, "B", layer_for_element(elem, layer_table), role, None, False))
 
     # Pass 2: everything else -> Bucket A or C
     for elem in elements:
@@ -118,16 +121,22 @@ def classify_elements(elements, cut_z, col_major, cam_dir, target_view,
             x_w, y_w = float(wm[12]), float(wm[13])
             _z_min_e, z_max_e = _wall_z_range(elem, wm)
             if _is_occluded_by_slab(x_w, y_w, z_max_e, floor_slabs):
-                records.append(ElementRecord(elem, "C", cls, "view", None, False))
+                records.append(ElementRecord(
+                    elem, "C", layer_for_element(elem, layer_table), "view",
+                    None, False))
                 continue
 
         plan_repr, from_type = find_plan_repr(elem, target_view)
         if plan_repr is not None:
             # Rule: a filling above the cut plane draws dashed (overhead role)
             role = "overhead" if elem.id() in overhead_ids else "view"
-            records.append(ElementRecord(elem, "A", cls, role, plan_repr, from_type))
+            records.append(ElementRecord(
+                elem, "A", layer_for_element(elem, layer_table), role,
+                plan_repr, from_type))
         else:
-            records.append(ElementRecord(elem, "C", cls, "view", None, False))
+            records.append(ElementRecord(
+                elem, "C", layer_for_element(elem, layer_table), "view",
+                None, False))
 
     return records
 
@@ -141,7 +150,8 @@ WALL_MODES = ("flat", "shapely")
 
 def export_drawing(ifc, drawing, pset, output_path, wall_mode="shapely",
                    template_path=None, crease_angle_deg=15.0,
-                   export_material_layers=False, fuse_by_material=False):
+                   export_material_layers=False, fuse_by_material=False,
+                   layer_table=None, layer_table_path=None):
     """Export a single Bonsai drawing to DXF using the approximate pipeline.
 
     Parameters
@@ -223,7 +233,7 @@ def export_drawing(ifc, drawing, pset, output_path, wall_mode="shapely",
     block_order   = []
     block_inserts = {}   # name -> [(pos_2d, rot_deg, layer, gid), ...]
     flat_edges    = []   # [(p0, p1, layer)] -- wall_mode='flat' only
-    wall_polys_by_key = {}  # (ifc_class, material, role, z_top) -> [(Polygon, gid), ...]
+    wall_polys_by_key = {}  # (ifc_class, layer, material, role, z_top) -> [(Polygon, gid), ...]
     footprint_polys = []  # [(gid, ifc_class, layer, exterior_pts, [hole_pts])] -- LWPOLYLINE+GROUP
     wall_layer_polys_by_key = {}  # (ifc_class, mat_name, layer, z_top) -> [Polygon]
     wall_subdivision_lines = []  # [LineString, ...]
@@ -236,7 +246,7 @@ def export_drawing(ifc, drawing, pset, output_path, wall_mode="shapely",
     bucket_c_classes = {}
 
     records = classify_elements(elements, cut_z, col_major, cam_dir, target_view,
-                                floor_slabs, _SECTION_CLASSES)
+                                floor_slabs, _SECTION_CLASSES, layer_table)
 
     n_overhead = sum(1 for r in records if r.bucket == "A" and r.role == "overhead")
     if n_overhead:
@@ -261,7 +271,7 @@ def export_drawing(ifc, drawing, pset, output_path, wall_mode="shapely",
                         z_top_key = round(z_max, 3) if z_max is not None else None
                     else:
                         z_top_key = None
-                    key = (ifc_class, fuse_material, rec.role, z_top_key)
+                    key = (ifc_class, rec.layer, fuse_material, rec.role, z_top_key)
                     wall_polys_by_key.setdefault(key, []).append(
                         (poly, element.GlobalId))
                     if export_material_layers and rec.role == "section":
@@ -270,7 +280,7 @@ def export_drawing(ifc, drawing, pset, output_path, wall_mode="shapely",
                         )
                         if layer_polys:
                             for mat_name, lp in layer_polys:
-                                lkey = (ifc_class, mat_name, rec.role, z_top_key)
+                                lkey = (ifc_class, rec.layer, mat_name, rec.role, z_top_key)
                                 wall_layer_polys_by_key.setdefault(lkey, []).append(lp)
                         subdivision_lines = _wall_layer_subdivision_lines(
                             poly, element, wm, col_major
@@ -381,7 +391,7 @@ def export_drawing(ifc, drawing, pset, output_path, wall_mode="shapely",
 
     if wall_mode == "shapely" and wall_polys_by_key:
         n_polys = sum(len(v) for v in wall_polys_by_key.values())
-        n_sec   = sum(len(v) for (_, _, role, _), v in wall_polys_by_key.items()
+        n_sec   = sum(len(v) for (_c, _l, _m, role, _z), v in wall_polys_by_key.items()
                       if role == "section")
         print(f"  Wall polys : {n_polys} total ({n_sec} section, {n_polys-n_sec} view)"
               f"  in {len(wall_polys_by_key)} groups")
@@ -409,7 +419,8 @@ def export_drawing(ifc, drawing, pset, output_path, wall_mode="shapely",
                wall_subdivision_lines=wall_subdivision_lines or None,
                direct_entities=direct_entities or None,
                unit_scale=unit_scale, drawing_size=drawing_size,
-               drawing_pset=pset, clip_frame=ext)
+               drawing_pset=pset, clip_frame=ext,
+               layer_table=layer_table, layer_table_path=layer_table_path)
     elapsed = time.perf_counter() - t0
     size_kb = os.path.getsize(output_path) // 1024
     print(f"  DXF gen    : {elapsed:.2f}s")

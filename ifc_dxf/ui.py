@@ -66,6 +66,15 @@ class IfcDxfOptionsPanel(bpy.types.Panel):
         row.label(text=tpl_name, icon="FILE")
         row.operator("bim.select_dxf_template", text="", icon="FILEBROWSER")
 
+        from . import get_layer_table_path as _get_colors
+        colors = props.layer_table_path or (_get_colors() or "")
+        row = layout.row(align=True)
+        row.prop(props, "use_layer_table", text="")
+        sub = row.row(align=True)
+        sub.enabled = props.use_layer_table
+        sub.label(text=os.path.basename(colors) if colors else "—", icon="COLOR")
+        sub.operator("bim.select_layer_table", text="", icon="FILEBROWSER")
+
         layout.prop(props, "mesh_crease_angle")
         layout.prop(props, "export_material_layers")
         layout.prop(props, "fuse_by_material")
