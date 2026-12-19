@@ -1,20 +1,16 @@
 # Bonsai Salad — annotations tool
 
-from fractions import Fraction
-
 import bpy
-import gpu
-import ifcopenshell.util.element
 import ifcopenshell.util.unit
 from bonsai import tool
 from bonsai.bim.ifc import IfcStore
 from bonsai.bim.module.model.decorator import PolylineDecorator
 from bonsai.bim.module.model.polyline import PolylineOperator
 from bonsai.core import drawing as core_drawing
-from gpu_extras.batch import batch_for_shader
 from mathutils import Vector
 
 from .core import dimension
+from .preview import DimensionPreview
 
 
 def _dimension(obj):
@@ -61,15 +57,6 @@ class BONSAI_SALAD_OT_flip_dimension(bpy.types.Operator, tool.Ifc.Operator):
         self.report({"INFO"}, message)
 
 
-def _sheet_ratio(drawing):
-    """Sheet mm per model mm, from EPset_Drawing.Scale ('1/50' -> 0.02)."""
-    text = ifcopenshell.util.element.get_pset(drawing, "EPset_Drawing", "Scale") or "1/100"
-    try:
-        return float(Fraction(str(text).replace(":", "/")))
-    except (ValueError, ZeroDivisionError):
-        return 0.01
-
-
 class _DrawDimension(PolylineOperator):
     """CAD-style dimension: two snapped points, the dimension follows the mouse, a click places it;
     further clicks continue the chain, Enter/Esc/right click ends it."""
@@ -103,9 +90,9 @@ class _DrawDimension(PolylineOperator):
         self.drawing = tool.Drawing.get_document_props().get_active_drawing()
         self.to_camera = self.camera.matrix_world.inverted()
         self.z = None  # camera-local depth of the chain: that of the first point
-        self.tick = 1.5 / 1000.0 / _sheet_ratio(self.drawing)
+        self.preview = DimensionPreview()
         PolylineOperator.invoke(self, context, event)
-        self.handle = bpy.types.SpaceView3D.draw_handler_add(self._draw, (context,), "WINDOW", "POST_VIEW")
+        self.handle = bpy.types.SpaceView3D.draw_handler_add(self._draw, (context,), "WINDOW", "POST_PIXEL")
         return {"RUNNING_MODAL"}
 
     def cleanup(self, context):
@@ -228,26 +215,14 @@ class _DrawDimension(PolylineOperator):
             chain = dimension.project(points, d, at)
             if len(chain) < 2:
                 return
-            n = (-d[1], d[0])
-            lines = [self._world(chain[0]), self._world(chain[-1])]
+            guides = []
             for p in points:
-                lines += [self._world(p), self._world(dimension.foot(p, d, at))]
-            s = self.tick
-            for x, y in chain:
-                lines += [
-                    self._world((x + (d[0] + n[0]) * s, y + (d[1] + n[1]) * s)),
-                    self._world((x - (d[0] + n[0]) * s, y - (d[1] + n[1]) * s)),
-                ]
-            shader = gpu.shader.from_builtin("POLYLINE_UNIFORM_COLOR")
-            region = context.region
-            shader.uniform_float("viewportSize", (region.width, region.height))
-            shader.uniform_float("lineWidth", 1.5)
-            shader.uniform_float("color", (1.0, 0.45, 0.0, 1.0))
-            gpu.state.blend_set("ALPHA")
-            batch_for_shader(shader, "LINES", {"pos": [tuple(v) for v in lines]}).draw(shader)
-            gpu.state.blend_set("NONE")
-        except Exception:
-            pass  # a draw handler must never raise
+                guides += [self._world(p), self._world(dimension.foot(p, d, at))]
+            self.preview.draw(context, [self._world(p) for p in chain], guides)
+        except Exception as error:  # a draw handler must never raise; say why once
+            if not getattr(self, "_draw_failed", False):
+                self._draw_failed = True
+                print("Bonsai Salad dimension preview:", repr(error))
 
     # ------------------------------------------------------------------ create
     def _create(self, context):
