@@ -37,6 +37,7 @@ def _register_modules():
     from . import daylight_ventilation
     from . import ifc_spaces
     from . import invarianza_idraulica
+    from . import annotations
 
     # The category panels first: a tool panel's bl_parent_id must already exist.
     modules = [
@@ -51,6 +52,7 @@ def _register_modules():
         daylight_ventilation,
         ifc_spaces,
         invarianza_idraulica,
+        annotations,
     ]
     for module in modules:
         module.register()
