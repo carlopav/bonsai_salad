@@ -19,6 +19,11 @@ from . import spaces
 
 UP = np.array([0.0, 0.0, 1.0])
 
+# ifcopenshell 0.9 renamed get_local_placement to get_placement.
+_placement_to_matrix = getattr(
+    ifcopenshell.util.placement, "get_placement", None
+) or ifcopenshell.util.placement.get_local_placement
+
 
 def _face_normals(triangles):
     """Outward normals from the winding, unnormalised — only their direction is
@@ -107,7 +112,7 @@ def thickness_axis(host):
         return None
     points = body.reshape(-1, 3)
     extent = points.max(axis=0) - points.min(axis=0)
-    matrix = ifcopenshell.util.placement.get_local_placement(host.ObjectPlacement)
+    matrix = _placement_to_matrix(host.ObjectPlacement)
     direction = matrix[:3, int(np.argmin(extent))]
     return direction / np.linalg.norm(direction)
 

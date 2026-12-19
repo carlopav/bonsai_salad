@@ -244,7 +244,7 @@ def test_a_void_that_stops_being_measurable_loses_its_clear_opening(
     # The void moves clear of its host along the wall's thickness: nothing to
     # measure any more.
     for element in (opening, window):
-        matrix = placement(y=5.0) @ ifcopenshell.util.placement.get_local_placement(element.ObjectPlacement)
+        matrix = placement(y=5.0) @ openings._placement_to_matrix(element.ObjectPlacement)
         ifcopenshell.api.geometry.edit_object_placement(ifc_file, product=element, matrix=matrix)
 
     summary = ratios.quantify(ifc_file)

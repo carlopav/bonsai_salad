@@ -23,7 +23,10 @@ from .skeleton import Skeleton, to_network
 def _port_point(port, scale):
     import ifcopenshell.util.placement
 
-    matrix = ifcopenshell.util.placement.get_local_placement(port.ObjectPlacement)
+    placement = ifcopenshell.util.placement
+    # 0.9 renamed get_local_placement to get_placement.
+    to_matrix = getattr(placement, "get_placement", None) or placement.get_local_placement
+    matrix = to_matrix(port.ObjectPlacement)
     return tuple(round(float(c) * scale, 4) for c in matrix[:3, 3])
 
 

@@ -14,6 +14,11 @@ import ifcopenshell.util.unit
 from bonsai import tool
 from bonsai.bim.ifc import IfcStore
 
+# ifcopenshell 0.9 renamed get_local_placement to get_placement.
+_placement_to_matrix = getattr(
+    ifcopenshell.util.placement, "get_placement", None
+) or ifcopenshell.util.placement.get_local_placement
+
 
 class IfcTransactionMixin:
     """Route execute() through Bonsai's IFC transaction (CTRL+Z undoes the
@@ -173,7 +178,7 @@ def _port_frame(ifc, entity, flow_direction="SOURCE"):
     if not ports:
         return None
     scale = ifcopenshell.util.unit.calculate_unit_scale(ifc)
-    matrix = ifcopenshell.util.placement.get_local_placement(ports[0].ObjectPlacement)
+    matrix = _placement_to_matrix(ports[0].ObjectPlacement)
     return (tuple(float(c) * scale for c in matrix[:3, 3]),
             tuple(float(c) for c in matrix[:3, 2]))
 
@@ -232,10 +237,10 @@ def _sync_element_ports(ifc, entity) -> tuple[int, int, int]:
         removed += 1
 
     scale = ifcopenshell.util.unit.calculate_unit_scale(ifc)
-    element_matrix = ifcopenshell.util.placement.get_local_placement(
+    element_matrix = _placement_to_matrix(
         entity.ObjectPlacement)
     for template, port in pairs:
-        offset = ifcopenshell.util.placement.get_local_placement(
+        offset = _placement_to_matrix(
             template.ObjectPlacement)
         expected = np.array(element_matrix) @ np.array(offset)
         expected[:3, 3] *= scale  # to meters for edit_object_placement
@@ -243,7 +248,7 @@ def _sync_element_ports(ifc, entity) -> tuple[int, int, int]:
             port = api.run("system.add_port", ifc, element=entity)
             created += 1
         else:
-            current = ifcopenshell.util.placement.get_local_placement(
+            current = _placement_to_matrix(
                 port.ObjectPlacement)
             if (port.Name == template.Name
                     and port.FlowDirection == template.FlowDirection
