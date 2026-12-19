@@ -20,6 +20,7 @@ _NEW_DIMENSION = {
     "text_suffix": "",
     "fill_bg": False,
     "custom_unit": "",
+    "classes": ["IfcAnnotation", "PredefinedType-DIMENSION"],
 }
 
 
