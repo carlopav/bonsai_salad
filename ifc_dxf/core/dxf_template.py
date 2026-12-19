@@ -549,6 +549,11 @@ def _ensure_dim_style(doc, scale_factor, unit_scale=1.0):
     """
     for name in (_DIM_STYLE_IMPERIAL, _DIM_STYLE_NAME):
         if name in doc.dimstyles:
+            style = doc.dimstyles.get(name)
+            # DIMRND 0 is DXF's default "no rounding", but ezdxf reads a stored
+            # 0 as "drop the fraction" when it bakes the text.
+            if style.dxf.get("dimrnd", None) == 0.0:
+                style.dxf.discard("dimrnd")
             _make_dim_style_annotative(doc, name)
             return name
 

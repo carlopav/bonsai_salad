@@ -676,6 +676,24 @@ class TestAnnotativeDimensions:
                     assert value == expected, f"group {code}: {value!r} != {expected!r}"
 
 
+@pytest.mark.parametrize("accurate", [True, False])
+def test_metric_dimension_text_keeps_its_decimals(accurate, tmp_path):
+    """The template's DIMRND 0 means "no rounding" in DXF but "drop the
+    fraction" to ezdxf, which baked 2.50 m as "2,00"."""
+    ifc = ifcopenshell.open(os.path.join(_FILES_DIR, "test_ifc_01.ifc"))
+    drawing, pset = find_drawings(ifc)[0]
+    out = str(tmp_path / "dims.dxf")
+    if accurate:
+        export_drawing_accurate(ifc, drawing, pset, out, template_path=_TEMPLATE_PATH)
+    else:
+        export_drawing(ifc, drawing, pset, out, wall_mode="shapely",
+                       template_path=_TEMPLATE_PATH)
+    doc = ezdxf.readfile(out)
+    texts = sorted(t.text for d in doc.modelspace().query("DIMENSION")
+                   for t in doc.blocks.get(d.dxf.geometry).query("MTEXT"))
+    assert texts == ["0,50", "2,50"]
+
+
 def test_fallback_dimstyle_is_annotative(tmp_path):
     """Without a template the export builds its own dimension style, and is then
     the only source of both annotative flags and of the CLASS declaration -- the
