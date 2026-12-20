@@ -1,12 +1,17 @@
 # Bonsai Salad — annotations tool
 
-"""Live preview of a dimension, drawn by Bonsai's own DimensionDecorator."""
+"""Live previews: a dimension drawn by Bonsai's own DimensionDecorator, and curves being drawn."""
 
 from types import SimpleNamespace
 
 from bonsai import tool
 from bonsai.bim.module.drawing.data import DecoratorData, DrawingsData
-from bonsai.bim.module.drawing.decoration import DecorationsHandler, DimensionDecorator, worldspace_to_winspace
+from bonsai.bim.module.drawing.decoration import (
+    BaseDecorator,
+    DecorationsHandler,
+    DimensionDecorator,
+    worldspace_to_winspace,
+)
 from bpy_extras.view3d_utils import location_3d_to_region_2d
 from mathutils import Vector
 
@@ -78,3 +83,14 @@ class DimensionPreview(DimensionDecorator):
                 )
         finally:
             dimensions.pop(_KEY, None)
+
+
+class CurvePreview(BaseDecorator):
+    """A curve being drawn, in the colour of Bonsai's decorations."""
+
+    def draw(self, context, points):
+        colour = tool.Blender.get_addon_preferences().decorations_colour
+        self.draw_lines(
+            context, None, worldspace_to_winspace(points, context),
+            [(i, i + 1) for i in range(len(points) - 1)], color=tuple(colour),
+        )
