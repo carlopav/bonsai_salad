@@ -376,3 +376,37 @@ def _get_drawing_annotations(ifc, drawing):
             if obj.is_a("IfcAnnotation") and obj.id() != drawing.id():
                 result.append(obj)
     return result
+
+
+def predefined_type_for(element):
+    """The PredefinedType that should decide an element's layer, or None.
+
+    The occurrence's own value wins when it says something -- the same "most
+    specific statement wins" rule the layer table itself follows. Otherwise the
+    type's value is used, via ifcopenshell's get_predefined_type.
+
+    This is deliberately not just get_predefined_type, which considers the type
+    element *first*: a wall explicitly marked MOVABLE under a SOLIDWALL type
+    would then be layered as SOLIDWALL, and someone who had just set MOVABLE on
+    that wall would reasonably call that a bug.
+    """
+    own = getattr(element, "PredefinedType", None)
+    if own and own not in ("NOTDEFINED", "USERDEFINED"):
+        return own
+    try:
+        return ifcopenshell.util.element.get_predefined_type(element)
+    except Exception:
+        return None
+
+def layer_for_element(element, layer_table=None):
+    """The DXF layer `element` belongs on.
+
+    The layer table maps (IFC class, PredefinedType) to a layer name, so an
+    office convention -- A-WALL-TEMP for a movable wall -- replaces the bare
+    class name. With no table, or no row for this element, the class name is
+    the layer, which is what the exporter has always used.
+    """
+    ifc_class = element.is_a()
+    if not layer_table:
+        return ifc_class
+    return layer_table.layer_for(ifc_class, predefined_type_for(element))

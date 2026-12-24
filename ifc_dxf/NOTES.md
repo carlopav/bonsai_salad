@@ -112,6 +112,29 @@ On the drawing above this removed 1,274 of 2,154 entities and brought the extent
 from 1926 ft to 195 ft. Still wider than the 131 ft frame: entities *crossing*
 the border are kept whole, and trimming those is a separate job.
 
+### get_predefined_type asks the type first, which is not what layering wants
+
+**Symptom:** a wall explicitly marked `MOVABLE` kept landing on the plain
+`IfcWall` layer, while a slab with `PredefinedType = FLOOR` mapped correctly.
+
+`ifcopenshell.util.element.get_predefined_type` is documented to consider the
+associated *type element* first, and only falls back to the occurrence when the
+type has no predefined type or says `NOTDEFINED`. The fixture's wall sits under
+an `IfcWallType` whose PredefinedType is `SOLIDWALL`, so the occurrence's
+`MOVABLE` never got a look in.
+
+That is the right default for asking "what kind of thing is this", and the
+wrong one for layering: someone who has just set `MOVABLE` on a wall and
+written a row for it would call the result a bug.
+
+**Rule:** for the layer table, the occurrence's own `PredefinedType` wins when
+it says something (not `NOTDEFINED`, not `USERDEFINED`), and the type's value
+is the fallback — `ifc_query.predefined_type_for`. Same "most specific
+statement wins" rule the table itself follows, rather than a second,
+unrelated one.
+
+---
+
 ### A dimension's geometry lives in a `*D` block, and ezdxf will not delete one
 
 **Symptom, reported from outside:** export a DXF, open it in DWG TrueView — fine.

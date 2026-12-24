@@ -1753,3 +1753,276 @@ class TestDimensionBlocksAreNotLeftOver:
         assert named_in_context, "no annotative picture block found to check"
         assert named_in_context <= blocks, \
             f"context data points at deleted block(s): {sorted(named_in_context - blocks)}"
+
+
+_TABLE_PATH = os.path.join(_REPO_ROOT, "ifc_dxf", "templates", "layer_styles.csv")
+
+
+class TestLayerTable:
+    """One CSV says which layer an element lands on, and how that layer looks.
+
+    Before this, the layer was always the bare IFC class and every entity
+    carried an explicit colour for its drawing role, so the layer list told a
+    drafter nothing and an office's own layer names were unreachable. Now
+    (class, PredefinedType) maps to a layer name, that layer carries colour,
+    linetype and lineweight, and entity *colour* goes BYLAYER. Lineweight and
+    linetype stay on the entity so the cut still reads heavier than the view.
+    """
+
+    def test_the_shipped_table_matches_the_seed(self):
+        """The CSV is generated from SEED_LAYERS, so the two must not drift."""
+        from ifc_dxf.core import layer_styles
+
+        table = layer_styles.load_table(_TABLE_PATH)
+        shipped = {(r.ifc_class, r.predefined_type): (r.layer, r.color)
+                   for r in table.rules}
+        seeded = {(c, (t or "").upper()): (layer, color)
+                  for c, t, layer, color, _lt, _lw, _n in layer_styles.SEED_LAYERS}
+        assert shipped == seeded, (
+            "ifc_dxf/templates/layer_styles.csv is out of step with "
+            "layer_styles.SEED_LAYERS; regenerate it with write_table_template")
+
+    def test_the_table_is_sorted_by_ifc_class(self):
+        """Asked for explicitly: the file reads in class order."""
+        from ifc_dxf.core import layer_styles
+
+        classes = [r.ifc_class.lower() for r in layer_styles.load_table(_TABLE_PATH).rules]
+        assert classes == sorted(classes), "rows are not in IFC class order"
+
+    def test_layer_names_and_colours_are_unique(self):
+        """Two layers sharing a colour, or two rows claiming one layer, defeat
+        the point: distinct things stop being distinguishable."""
+        from ifc_dxf.core import layer_styles
+
+        rules = layer_styles.load_table(_TABLE_PATH).rules
+        for field in ("layer", "color"):
+            seen = {}
+            for rule in rules:
+                value = getattr(rule, field)
+                key = (rule.ifc_class, rule.predefined_type)
+                assert value not in seen, \
+                    f"{key} and {seen[value]} share {field} {value!r}"
+                seen[value] = key
+
+    @pytest.mark.parametrize("text,expected", [
+        ("7", 7), (" 30 ", 30), ("255", 255), ("1", 1),
+        ("#4C9BE8", (76, 155, 232)), ("4c9be8", (76, 155, 232)),
+        ("0", None),            # BYBLOCK: not a layer colour
+        ("256", None),          # BYLAYER: nor is this
+        ("-3", None), ("300", None), ("", None), ("mauve", None), (None, None),
+    ])
+    def test_parse_color(self, text, expected):
+        from ifc_dxf.core import layer_styles
+
+        assert layer_styles.parse_color(text) == expected
+
+    @pytest.mark.parametrize("text,expected", [
+        ("0.25", 25), ("0.13", 13), ("0.35", 35), ("0.5", 50), ("0.09", 9),
+        ("0.26", 25),           # snapped to the nearest weight DXF allows
+        ("", None), ("heavy", None), ("-1", None), (None, None),
+    ])
+    def test_parse_lineweight(self, text, expected):
+        """Written in mm, stored in hundredths."""
+        from ifc_dxf.core import layer_styles
+
+        assert layer_styles.parse_lineweight(text) == expected
+
+    def test_a_predefined_type_gets_its_own_layer(self):
+        """The headline: IfcWall + MOVABLE lands on its own layer."""
+        from ifc_dxf.core import layer_styles
+
+        table = layer_styles.load_table(_TABLE_PATH)
+        assert table.layer_for("IfcWall", "MOVABLE") == "A-WALL-TEMP"
+        assert table.layer_for("IfcWall", "movable") == "A-WALL-TEMP", \
+            "PredefinedType matching must ignore case"
+        assert table.layer_for("IfcWall", None) == "IfcWall", \
+            "no type falls back to the class's own row"
+        assert table.layer_for("IfcWall", "SOLIDWALL") == "IfcWall", \
+            "an unlisted type falls back to the class's own row"
+        assert table.layer_for("IfcNotAClass", None) == "IfcNotAClass", \
+            "an unlisted class keeps the bare class name"
+
+    def test_a_typed_layer_carries_its_own_style(self):
+        from ifc_dxf.core import layer_styles
+
+        table = layer_styles.load_table(_TABLE_PATH)
+        assert table.style_for("A-WALL-TEMP") == (32, "Dashed", 18)
+        assert table.style_for("IfcWall") == (30, "Continuous", 25)
+        assert table.style_for("IfcWall_Hatches") is None, \
+            "derived layers have no row, so they keep their material colour"
+
+    @staticmethod
+    def _export(tmp_path, table_path, name=None):
+        import ezdxf
+        from ifc_dxf.core import layer_styles
+
+        ifc = ifcopenshell.open(os.path.join(_FILES_DIR, "test_ifc_01.ifc"))
+        drawing, pset = find_drawings(ifc)[0]
+        out = str(tmp_path / (name or f"table_{bool(table_path)}.dxf"))
+        tpl = _TEMPLATE_PATH if os.path.isfile(_TEMPLATE_PATH) else None
+        table = layer_styles.load_table(table_path) if table_path else None
+        export_drawing(ifc, drawing, pset, out, wall_mode="shapely",
+                       template_path=tpl, layer_table=table,
+                       layer_table_path=table_path)
+        return ezdxf.readfile(out)
+
+    def test_layers_take_the_style_the_table_gives_them(self, tmp_path):
+        from ifc_dxf.core import layer_styles
+
+        doc = self._export(tmp_path, _TABLE_PATH)
+        table = layer_styles.load_table(_TABLE_PATH)
+        checked = 0
+        for layer in doc.layers:
+            style = table.style_for(layer.dxf.name)
+            if style is None:
+                continue
+            color, linetype, lineweight = style
+            assert layer.color == color, \
+                f"{layer.dxf.name} is colour {layer.color}, not {color}"
+            assert layer.dxf.linetype == linetype, \
+                f"{layer.dxf.name} is linetype {layer.dxf.linetype}, not {linetype}"
+            assert layer.dxf.lineweight == lineweight, \
+                f"{layer.dxf.name} is weight {layer.dxf.lineweight}, not {lineweight}"
+            checked += 1
+        assert checked >= 5, f"only {checked} table layers were in the export"
+
+    def test_objects_are_drawn_bylayer(self, tmp_path):
+        """So an object shows its layer's colour."""
+        doc = self._export(tmp_path, _TABLE_PATH)
+        explicit = [
+            (e.dxftype(), e.dxf.layer, e.dxf.color)
+            for e in doc.modelspace()
+            if e.dxf.hasattr("color") and e.dxf.color not in (256, 0)
+        ]
+        assert not explicit, f"entities still carry their own colour: {explicit[:5]}"
+
+    def test_the_role_still_sets_the_lineweight(self, tmp_path):
+        """Colour moved to the layer; weight did not, or the cut stops reading
+        heavier than the view."""
+        doc = self._export(tmp_path, _TABLE_PATH)
+        weights = {e.dxf.lineweight for e in doc.modelspace()
+                   if e.dxf.hasattr("lineweight")}
+        assert 30 in weights, f"no cut-weight linework in the export: {weights}"
+
+    def test_without_a_table_nothing_changes(self, tmp_path):
+        """Opting out keeps the bare class layers and the role colours."""
+        doc = self._export(tmp_path, None)
+        colors = {e.dxf.color for e in doc.modelspace() if e.dxf.hasattr("color")}
+        assert colors - {256, 0}, \
+            "with no table, entities should still carry their role colour"
+        assert "IfcWall" in doc.layers
+
+    def test_a_missing_table_does_not_fail_the_export(self, tmp_path):
+        """A layer table is a convenience; losing it must not cost the drawing."""
+        doc = self._export(tmp_path, None, name="missing.dxf")
+        assert len(list(doc.modelspace())) > 0
+
+    def test_the_occurrence_beats_its_type(self):
+        """ifcopenshell's get_predefined_type considers the *type* first, so a
+        wall explicitly marked MOVABLE under a SOLIDWALL type would be layered
+        SOLIDWALL. For layering the more specific statement wins instead."""
+        import ifcopenshell.util.element
+        from ifc_dxf.core.ifc_query import predefined_type_for
+
+        ifc = ifcopenshell.open(os.path.join(_FILES_DIR, "test_ifc_01.ifc"))
+        wall = ifc.by_type("IfcWall")[0]
+        wall.PredefinedType = "MOVABLE"
+        assert ifcopenshell.util.element.get_predefined_type(wall) == "SOLIDWALL", \
+            "fixture no longer exercises the type-vs-occurrence conflict"
+        assert predefined_type_for(wall) == "MOVABLE"
+
+    def test_an_unset_occurrence_falls_back_to_its_type(self):
+        import ifcopenshell.util.element
+        from ifc_dxf.core.ifc_query import predefined_type_for
+
+        ifc = ifcopenshell.open(os.path.join(_FILES_DIR, "test_ifc_01.ifc"))
+        wall = ifc.by_type("IfcWall")[0]
+        wall.PredefinedType = None
+        assert predefined_type_for(wall) == \
+            ifcopenshell.util.element.get_predefined_type(wall)
+
+    def test_a_mapped_element_takes_its_derived_layers_with_it(self, tmp_path):
+        """A movable wall draws on A-WALL-TEMP, and its hatch on
+        A-WALL-TEMP_Hatches -- the derived name follows the mapped one."""
+        import ezdxf
+        from ifc_dxf.core import layer_styles
+
+        ifc = ifcopenshell.open(os.path.join(_FILES_DIR, "test_ifc_01.ifc"))
+        ifc.by_type("IfcWall")[0].PredefinedType = "MOVABLE"
+        drawing, pset = find_drawings(ifc)[0]
+        out = str(tmp_path / "movable.dxf")
+        tpl = _TEMPLATE_PATH if os.path.isfile(_TEMPLATE_PATH) else None
+        table = layer_styles.load_table(_TABLE_PATH)
+        export_drawing(ifc, drawing, pset, out, wall_mode="shapely",
+                       template_path=tpl, layer_table=table,
+                       layer_table_path=_TABLE_PATH)
+
+        drawn = {e.dxf.layer for e in ezdxf.readfile(out).modelspace()}
+        assert "A-WALL-TEMP" in drawn, f"movable wall was not remapped: {sorted(drawn)}"
+        assert "A-WALL-TEMP_Hatches" in drawn, \
+            f"the hatch did not follow the mapped layer: {sorted(drawn)}"
+        assert "IfcWall" in drawn, "the untyped walls should stay on IfcWall"
+
+    def test_a_blank_layer_column_means_the_class_name(self, tmp_path):
+        """The convention that keeps the file readable: most rows exist only to
+        style the class's own layer, so repeating the name in each of them just
+        invites typos."""
+        from ifc_dxf.core import layer_styles
+
+        csv_path = tmp_path / "blank.csv"
+        csv_path.write_text(
+            "ifc_class,predefined_type,layer,color,linetype,lineweight,notes\n"
+            "IfcWall,,,30,Continuous,0.25,\n"
+            "IfcWall,MOVABLE,A-WALL-TEMP,32,Dashed,0.18,\n",
+            encoding="utf-8")
+        table = layer_styles.load_table(csv_path)
+        assert table.layer_for("IfcWall", None) == "IfcWall"
+        assert table.layer_for("IfcWall", "MOVABLE") == "A-WALL-TEMP"
+        assert table.style_for("IfcWall") == (30, "Continuous", 25), \
+            "a blank layer must still be styleable by its class name"
+
+    def test_the_shipped_file_uses_the_blank_convention(self):
+        """Not just supported — the generated file is written that way."""
+        import csv as _csv
+
+        spelled_out = []
+        with open(_TABLE_PATH, encoding="utf-8-sig", newline="") as handle:
+            for row in _csv.reader(handle):
+                if not row or not row[0].strip() or row[0].startswith("#"):
+                    continue
+                if row[0].strip().lower() == "ifc_class":
+                    continue
+                if len(row) > 2 and row[2].strip() == row[0].strip():
+                    spelled_out.append(row[0])
+        assert not spelled_out, (
+            "these rows repeat the class name in the layer column instead of "
+            f"leaving it blank: {spelled_out}")
+
+    def test_a_commented_copy_still_loads(self, tmp_path):
+        """templates/readme.md tells users they may comment their own copy."""
+        from ifc_dxf.core import layer_styles
+
+        csv_path = tmp_path / "commented.csv"
+        csv_path.write_text(
+            "# our office layers, 2026\n"
+            "ifc_class,predefined_type,layer,color,linetype,lineweight,notes\n"
+            "IfcWall,,,30,Continuous,0.25,\n"
+            "# everything below is provisional\n"
+            "IfcWall,MOVABLE,A-WALL-TEMP,32,Dashed,0.18,\n"
+            "\n"
+            "IfcSlab,,,8,Continuous,0.25,\n",
+            encoding="utf-8")
+        table = layer_styles.load_table(csv_path)
+        assert len(table) == 3, "comments or blank lines were counted as rows"
+        assert table.layer_for("IfcWall", "MOVABLE") == "A-WALL-TEMP"
+        assert table.layer_for("IfcSlab") == "IfcSlab"
+
+    def test_the_shipped_file_is_plain_csv(self):
+        """No commentary and no blank lines: it opens cleanly in a spreadsheet
+        and reads as a diff. The documentation lives in templates/readme.md."""
+        text = open(_TABLE_PATH, encoding="utf-8-sig").read()
+        lines = text.splitlines()
+        assert lines[0].startswith("ifc_class,"), \
+            f"the first line should be the header, not {lines[0]!r}"
+        assert not [l for l in lines if l.startswith("#")], "commentary left in the CSV"
+        assert not [l for l in lines if not l.strip()], "blank lines left in the CSV"

@@ -42,6 +42,24 @@ def _default_dir(ifc_path):
     return drawings_dir if os.path.isdir(drawings_dir) else base
 
 
+
+def _load_layer_table(path):
+    """Load the layer table at `path`, or None.
+
+    A missing or unreadable table is reported and the export goes on with the
+    bare IFC class as the layer, rather than failing outright over a CSV.
+    """
+    if not path:
+        return None
+    try:
+        from .core.layer_styles import load_table
+
+        return load_table(path) or None
+    except Exception as exc:
+        print(f"  Layers     : could not read {os.path.basename(str(path))} "
+              f"({type(exc).__name__}) — using the IFC class as the layer")
+        return None
+
 def main(argv=None):
     # Drawing names can hold characters the console can't encode (e.g. "≤" on
     # a cp1252 Windows console): print a placeholder rather than crash.
@@ -66,6 +84,12 @@ def main(argv=None):
     parser.add_argument("--template",
                         help="DXF template (default: the bundled metric or imperial "
                              "template, by the project's length unit)")
+    parser.add_argument("--layer-table", metavar="CSV",
+                        help="CSV mapping (IFC class, PredefinedType) to a layer "
+                             "name and styling it (default: the bundled one)")
+    parser.add_argument("--no-layer-table", action="store_true",
+                        help="use the bare IFC class as the layer, and keep the "
+                             "per-role entity colours")
     parser.add_argument("--fuse-by-material", action="store_true",
                         help="fuse touching sections only when they share the same "
                              "material assignment")
@@ -132,6 +156,14 @@ def main(argv=None):
     except ImportError:
         wall_mode = "flat"
 
+    from .core.layer_styles import bundled_path, load_table
+
+    if args.no_layer_table:
+        layer_table_path = None
+    else:
+        layer_table_path = args.layer_table or bundled_path()
+    layer_table = _load_layer_table(layer_table_path)
+
     failed = 0
     for drawing, pset, path in jobs:
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
@@ -143,6 +175,8 @@ def main(argv=None):
                     template_path=args.template,
                     crease_angle_deg=args.crease_angle,
                     fuse_by_material=args.fuse_by_material,
+                    layer_table=layer_table,
+                    layer_table_path=layer_table_path,
                 )
             else:
                 export_drawing_approximate(
@@ -152,6 +186,8 @@ def main(argv=None):
                     crease_angle_deg=args.crease_angle,
                     export_material_layers=args.material_layers,
                     fuse_by_material=args.fuse_by_material,
+                    layer_table=layer_table,
+                    layer_table_path=layer_table_path,
                 )
         except Exception:
             traceback.print_exc()

@@ -94,6 +94,7 @@ from ..camera import (
     camera_body_local_extents,
 )
 from ..ifc_query import (
+    layer_for_element,
     get_elements,
     get_material_key,
     find_plan_repr,
@@ -597,7 +598,8 @@ def _run_hlr_scene(ifc, drawing, elements, scale_factor_val, target_view,
 _FOOTPRINT_PRIORITY = {"IfcRoof": 3, "IfcCovering": 2, "IfcSlab": 1}
 
 
-def _recompose_plan_footprints(candidates, cam_inv_np, sections_union):
+def _recompose_plan_footprints(candidates, cam_inv_np, sections_union,
+                               layer_table=None):
     """Plan-profile footprint recomposition: authored geometry as the single
     source of shape, painter's algorithm as the visibility rule.
 
@@ -667,11 +669,12 @@ def _recompose_plan_footprints(candidates, cam_inv_np, sections_union):
         # the key is the face the drawing actually shows.
         faces = [z for z in (z_top, z_bot) if z is not None] or [z_elem]
         prepared.append((max(towards_viewer * z for z in faces), prio, gid,
-                         element.is_a(), fp_cam))
+                         element.is_a(),
+                         layer_for_element(element, layer_table), fp_cam))
 
     entries = []
     covered = None  # union of footprints already painted (they lie nearer)
-    for _depth, prio, gid, cls, fp in sorted(
+    for _depth, prio, gid, cls, layer, fp in sorted(
             prepared, key=lambda t: (t[0], t[1], t[2]), reverse=True):
         region = fp
         try:
@@ -692,8 +695,9 @@ def _recompose_plan_footprints(candidates, cam_inv_np, sections_union):
             holes = [[(float(x), float(y)) for x, y in r.coords[:-1]]
                      for r in g.interiors]
             if len(ext) >= 3:
-                # (gid, ifc_class, layer, ...): footprints draw on the class layer
-                entries.append((gid, cls, cls, ext, holes))
+                # (gid, ifc_class, layer, ...): the class identifies the
+                # element, the layer says where it draws
+                entries.append((gid, cls, layer, ext, holes))
     return entries, fallback
 
 
@@ -765,7 +769,8 @@ def _chain_lines(lines, scale_factor=None, seen_segments=None, unit_scale=1.0):
 
 
 def export_drawing(ifc, drawing, pset, output_path, template_path=None,
-                   crease_angle_deg=15.0, fuse_by_material=False):
+                   crease_angle_deg=15.0, fuse_by_material=False,
+                   layer_table=None, layer_table_path=None):
     """Export a single Bonsai drawing to DXF using the accurate (global HLR
     oracle) pipeline.
 
@@ -856,6 +861,7 @@ def export_drawing(ifc, drawing, pset, output_path, template_path=None,
     # Sorted iteration keeps block_order (and thus the DXF) deterministic.
     for element in sorted(elements, key=lambda e: getattr(e, "GlobalId", "")):
         ifc_class = element.is_a()
+        base_layer = layer_for_element(element, layer_table)
         gid = getattr(element, "GlobalId", None)
         if _is_space_volume(element):
             continue
@@ -878,7 +884,7 @@ def export_drawing(ifc, drawing, pset, output_path, template_path=None,
         if _has_2d_plan_repr(element, target_view):
             try:
                 placed = place_plan_symbol(
-                    element, ifc_class, target_view, crease_angle_deg,
+                    element, base_layer, target_view, crease_angle_deg,
                     _cam_R, _cam_inv_np, _cam_rot_deg,
                     block_defs, block_order, block_inserts, seen_blocks,
                     direct_entities, unit_scale=unit_scale,
@@ -897,7 +903,7 @@ def export_drawing(ifc, drawing, pset, output_path, template_path=None,
         hatchable = _is_hatchable(element) and ifc_class not in no_hatch
 
         if sec and hatchable:
-            key = (ifc_class, material, "section", None)
+            key = (ifc_class, base_layer, material, "section", None)
             wall_polys_by_key.setdefault(key, []).extend((p, gid) for p in sec)
             n_cut += 1
             cut_classes[ifc_class] = cut_classes.get(ifc_class, 0) + 1
@@ -930,7 +936,7 @@ def export_drawing(ifc, drawing, pset, output_path, template_path=None,
             wm = world_matrix_col_major(element)
             _, z_max = _wall_z_range(element, wm)
             z_top_key = round(z_max, 3) if z_max is not None else None
-            key = (ifc_class, material, "view", z_top_key)
+            key = (ifc_class, base_layer, material, "view", z_top_key)
             wall_polys_by_key.setdefault(key, []).extend((p, gid) for p in view_polys)
 
         # Open visible-edge segments (the common form for viewed geometry):
@@ -945,7 +951,7 @@ def export_drawing(ifc, drawing, pset, output_path, template_path=None,
             for edge_class, cls_lines in _group_lines_by_class(lines).items():
                 chained = _chain_lines(cls_lines, scale_factor_val, seen, unit_scale)
                 if chained:
-                    direct_entities.append({"layer": ifc_class, "role": "view",
+                    direct_entities.append({"layer": base_layer, "role": "view",
                                             "gid": gid,
                                             "ifc_class": ifc_class,
                                             "edge_class": edge_class,
@@ -959,7 +965,7 @@ def export_drawing(ifc, drawing, pset, output_path, template_path=None,
 
     # Every hatched cut area of the drawing: what these polygons cover is
     # filled on paper, so linework inside them cannot be seen.
-    sec_polys = [p for (_c, _m, role, _z), ps in wall_polys_by_key.items()
+    sec_polys = [p for (_c, _l, _m, role, _z), ps in wall_polys_by_key.items()
                  if role == "section" for p, _g in ps]
     try:
         sections_union = shapely.unary_union(sec_polys) if sec_polys else None
@@ -986,22 +992,24 @@ def export_drawing(ifc, drawing, pset, output_path, template_path=None,
     # footprint cannot be extracted fall back to their HLR output.
     if footprint_candidates:
         entries, fp_fallback = _recompose_plan_footprints(
-            footprint_candidates, _cam_inv_np, sections_union)
+            footprint_candidates, _cam_inv_np, sections_union, layer_table)
         footprint_polys.extend(entries)
         n_fp = len({e[0] for e in entries})
         for element, gid, rec in fp_fallback:
             ifc_class = element.is_a()
+            base_layer = layer_for_element(element, layer_table)
             for poly in rec["projection"]:
                 ext_pts = [(float(x), float(y)) for x, y in poly.exterior.coords[:-1]]
                 holes = [[(float(x), float(y)) for x, y in ring.coords[:-1]]
                          for ring in poly.interiors]
                 if len(ext_pts) >= 3:
-                    footprint_polys.append((gid, ifc_class, ifc_class, ext_pts, holes))
+                    footprint_polys.append(
+                        (gid, ifc_class, base_layer, ext_pts, holes))
             seen = seen_layer_segments.setdefault((ifc_class, "view"), set())
             for edge_class, cls_lines in _group_lines_by_class(rec["lines"]).items():
                 chained = _chain_lines(cls_lines, scale_factor_val, seen, unit_scale)
                 if chained:
-                    direct_entities.append({"layer": ifc_class, "role": "view",
+                    direct_entities.append({"layer": base_layer, "role": "view",
                                             "gid": gid,
                                             "ifc_class": ifc_class,
                                             "edge_class": edge_class,
@@ -1110,7 +1118,8 @@ def export_drawing(ifc, drawing, pset, output_path, template_path=None,
                direct_entities=direct_entities or None,
                section_patch_union=section_patch_union,
                unit_scale=unit_scale, drawing_size=drawing_size,
-               drawing_pset=pset, clip_frame=ext)
+               drawing_pset=pset, clip_frame=ext,
+               layer_table=layer_table, layer_table_path=layer_table_path)
     print(f"  DXF gen    : {time.perf_counter() - t1:.2f}s")
     size_kb = os.path.getsize(output_path) // 1024
     print(f"  >> {output_path}  ({size_kb} KB)")
