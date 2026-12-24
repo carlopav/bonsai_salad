@@ -1,0 +1,370 @@
+ifc_class,predefined_type,system,is_external,view,kind,role,layer,color,linetype,lineweight,plot,description
+IfcActuator,,,,,element,,E-------E-_Unsorted,10,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcAirTerminal,,,,,element,,M-57----E-_AirConditioning,150,Continuous,0.18,1,CI/SfB 57
+IfcAirTerminal,,AIRCONDITIONING,,,element,,M-57----E-_AirConditioningTerminals,150,Continuous,0.18,1,CI/SfB 57
+IfcAirTerminal,,EXHAUST,,,element,,M-57----E-_ExhaustTerminals,150,Continuous,0.18,1,CI/SfB 57
+IfcAirTerminal,,VENTILATION,,,element,,M-57----E-_VentilationTerminals,150,Continuous,0.18,1,CI/SfB 57
+IfcAirTerminalBox,,,,,element,,M-57----E-_AirConditioning,150,Continuous,0.18,1,CI/SfB 57
+IfcAirToAirHeatRecovery,,,,,element,,M-57----E-_AirConditioning,150,Continuous,0.18,1,CI/SfB 57
+IfcAlarm,,,,,element,,E-68----E-_Protection,10,Continuous,0.18,1,CI/SfB 68
+IfcAnnotation,,,,,dimension,,A-------D-_Dimensions,8,Continuous,0.18,1,
+IfcAnnotation,,,,,element,,A-------A-_Annotation,8,Continuous,0.18,1,No element code
+IfcAnnotation,,,,,noplot,,A-------A-_NoPlot,8,Continuous,0.18,0,
+IfcAnnotation,,,,,text,,A-------T-_Text,8,Continuous,0.18,1,
+IfcAudioVisualAppliance,,,,,element,,E-64----E-_Communications,10,Continuous,0.18,1,CI/SfB 64
+IfcBeam,,,,,element,,S-28----E-_Frame,40,Continuous,0.18,1,CI/SfB 28
+IfcBearing,,,,,element,,S-------E-_Unsorted,40,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcBoiler,,,,,element,,M-56----E-_SpaceHeating,150,Continuous,0.18,1,CI/SfB 56
+IfcBorehole,,,,,element,,C-------E-_Unsorted,94,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcBuildingElementPart,,,,,element,,A-------E-_Unsorted,7,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcBuildingElementProxy,,,,,element,,A-------E-_Unsorted,7,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcBuiltElement,,,,,element,,A-------E-_Unsorted,7,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcBuiltElement,,,,PLAN_VIEW,element,overhead,A-------E-_Overhead,8,Dashed,0.09,1,
+IfcBurner,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcCableCarrierFitting,,,,,element,,E-61----E-_ElectricalSupply,10,Continuous,0.18,1,CI/SfB 61
+IfcCableCarrierSegment,,,,,element,,E-61----E-_ElectricalSupply,10,Continuous,0.18,1,CI/SfB 61
+IfcCableFitting,,,,,element,,E-61----E-_ElectricalSupply,10,Continuous,0.18,1,CI/SfB 61
+IfcCableFitting,,AUDIOVISUAL,,,element,,T-64----E-_AudioVisual,30,Continuous,0.18,1,CI/SfB 64
+IfcCableFitting,,COMMUNICATION,,,element,,T-64----E-_Data,30,Continuous,0.18,1,CI/SfB 64
+IfcCableFitting,,CONTROL,,,element,,E-68----E-_Control,10,Continuous,0.18,1,CI/SfB 68
+IfcCableFitting,,DATA,,,element,,T-64----E-_Data,30,Continuous,0.18,1,CI/SfB 64
+IfcCableFitting,,EARTHING,,,element,,E-61----E-_Earthing,10,Continuous,0.18,1,CI/SfB 61
+IfcCableFitting,,ELECTRICAL,,,element,,E-62----E-_Power,10,Continuous,0.18,1,CI/SfB 62
+IfcCableFitting,,ELECTROACOUSTIC,,,element,,T-64----E-_AudioVisual,30,Continuous,0.18,1,CI/SfB 64
+IfcCableFitting,,FIXEDTRANSMISSIONNETWORK,,,element,,T-64----E-_Data,30,Continuous,0.18,1,CI/SfB 64
+IfcCableFitting,,LIGHTING,,,element,,E-63----E-_Lighting,10,Continuous,0.18,1,CI/SfB 63
+IfcCableFitting,,LIGHTNINGPROTECTION,,,element,,E-68----E-_LightningProtection,10,Continuous,0.18,1,CI/SfB 68
+IfcCableFitting,,MOBILENETWORK,,,element,,T-64----E-_Data,30,Continuous,0.18,1,CI/SfB 64
+IfcCableFitting,,MONITORINGSYSTEM,,,element,,E-68----E-_Control,10,Continuous,0.18,1,CI/SfB 68
+IfcCableFitting,,POWERGENERATION,,,element,,E-61----E-_ElectricalSupply,10,Continuous,0.18,1,CI/SfB 61
+IfcCableFitting,,SECURITY,,,element,,E-68----E-_Security,10,Continuous,0.18,1,CI/SfB 68
+IfcCableFitting,,SIGNAL,,,element,,E-68----E-_Control,10,Continuous,0.18,1,CI/SfB 68
+IfcCableFitting,,TELEPHONE,,,element,,T-64----E-_Telephone,30,Continuous,0.18,1,CI/SfB 64
+IfcCableFitting,,TV,,,element,,T-64----E-_TV,30,Continuous,0.18,1,CI/SfB 64
+IfcCableSegment,,,,,element,,E-61----E-_ElectricalSupply,10,Continuous,0.18,1,CI/SfB 61
+IfcCableSegment,,AUDIOVISUAL,,,element,,T-64----E-_AudioVisual,30,Continuous,0.18,1,CI/SfB 64
+IfcCableSegment,,COMMUNICATION,,,element,,T-64----E-_Data,30,Continuous,0.18,1,CI/SfB 64
+IfcCableSegment,,CONTROL,,,element,,E-68----E-_Control,10,Continuous,0.18,1,CI/SfB 68
+IfcCableSegment,,DATA,,,element,,T-64----E-_Data,30,Continuous,0.18,1,CI/SfB 64
+IfcCableSegment,,EARTHING,,,element,,E-61----E-_Earthing,10,Continuous,0.18,1,CI/SfB 61
+IfcCableSegment,,ELECTRICAL,,,element,,E-62----E-_Power,10,Continuous,0.18,1,CI/SfB 62
+IfcCableSegment,,ELECTROACOUSTIC,,,element,,T-64----E-_AudioVisual,30,Continuous,0.18,1,CI/SfB 64
+IfcCableSegment,,FIXEDTRANSMISSIONNETWORK,,,element,,T-64----E-_Data,30,Continuous,0.18,1,CI/SfB 64
+IfcCableSegment,,LIGHTING,,,element,,E-63----E-_Lighting,10,Continuous,0.18,1,CI/SfB 63
+IfcCableSegment,,LIGHTNINGPROTECTION,,,element,,E-68----E-_LightningProtection,10,Continuous,0.18,1,CI/SfB 68
+IfcCableSegment,,MOBILENETWORK,,,element,,T-64----E-_Data,30,Continuous,0.18,1,CI/SfB 64
+IfcCableSegment,,MONITORINGSYSTEM,,,element,,E-68----E-_Control,10,Continuous,0.18,1,CI/SfB 68
+IfcCableSegment,,POWERGENERATION,,,element,,E-61----E-_ElectricalSupply,10,Continuous,0.18,1,CI/SfB 61
+IfcCableSegment,,SECURITY,,,element,,E-68----E-_Security,10,Continuous,0.18,1,CI/SfB 68
+IfcCableSegment,,SIGNAL,,,element,,E-68----E-_Control,10,Continuous,0.18,1,CI/SfB 68
+IfcCableSegment,,TELEPHONE,,,element,,T-64----E-_Telephone,30,Continuous,0.18,1,CI/SfB 64
+IfcCableSegment,,TV,,,element,,T-64----E-_TV,30,Continuous,0.18,1,CI/SfB 64
+IfcCaissonFoundation,,,,,element,,S-17----E-_Pile,40,Continuous,0.18,1,CI/SfB 17
+IfcChiller,,,,,element,,M-57----E-_AirConditioning,150,Continuous,0.18,1,CI/SfB 57
+IfcChimney,,,,,element,,A-------E-_Unsorted,7,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcCivilElement,,,,,element,,C-------E-_Unsorted,94,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcCoil,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcColumn,,,,,element,,S-28----E-_Frame,40,Continuous,0.18,1,CI/SfB 28
+IfcCommunicationsAppliance,,,,,element,,T-64----E-_Communications,30,Continuous,0.18,1,CI/SfB 64
+IfcCompressor,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcCondenser,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcController,,,,,element,,E-------E-_Unsorted,10,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcConveyorSegment,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcCooledBeam,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcCoolingTower,,,,,element,,M-57----E-_AirConditioning,150,Continuous,0.18,1,CI/SfB 57
+IfcCourse,,,,,element,,C-------E-_Unsorted,94,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcCovering,,,,,element,,A-43----E-_FloorFinish,7,Continuous,0.18,1,CI/SfB 43
+IfcCovering,CEILING,,,,element,,A-45----E-_Ceiling,7,Continuous,0.18,1,CI/SfB 45
+IfcCovering,ROOFING,,,,element,,A-47----E-_RoofFinish,7,Continuous,0.18,1,CI/SfB 47
+IfcCurtainWall,,,,,element,,A-21----E-_ExternalWall,7,Continuous,0.18,1,CI/SfB 21
+IfcDamper,,,,,element,,M-57----E-_AirConditioning,150,Continuous,0.18,1,CI/SfB 57
+IfcDeepFoundation,,,,,element,,S-17----E-_Pile,40,Continuous,0.18,1,CI/SfB 17
+IfcDiscreteAccessory,,,,,element,,A-------E-_Unsorted,7,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcDistributionBoard,,,,,element,,E-61----E-_ElectricalSupply,10,Continuous,0.18,1,CI/SfB 61
+IfcDistributionChamberElement,,,,,element,,P-------E-_Unsorted,130,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcDistributionChamberElement,,CHEMICAL,,,element,,M-53----E-_ChemicalEquipment,150,Continuous,0.18,1,CI/SfB 53
+IfcDistributionChamberElement,,CHILLEDWATER,,,element,,M-55----E-_ChilledWaterEquipment,150,Continuous,0.18,1,CI/SfB 55
+IfcDistributionChamberElement,,COMPRESSEDAIR,,,element,,M-54----E-_CompressedAirEquipment,150,Continuous,0.18,1,CI/SfB 54
+IfcDistributionChamberElement,,CONDENSERWATER,,,element,,M-55----E-_CondenserWaterEquipment,150,Continuous,0.18,1,CI/SfB 55
+IfcDistributionChamberElement,,DISPOSAL,,,element,,P-52----E-_SewageEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcDistributionChamberElement,,DOMESTICCOLDWATER,,,element,,P-53----E-_ColdWaterEquipment,130,Continuous,0.18,1,CI/SfB 53
+IfcDistributionChamberElement,,DOMESTICHOTWATER,,,element,,P-53----E-_HotWaterEquipment,130,Continuous,0.18,1,CI/SfB 53
+IfcDistributionChamberElement,,DRAINAGE,,,element,,P-52----E-_DrainageEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcDistributionChamberElement,,FIREPROTECTION,,,element,,F-68----E-_FireWaterEquipment,1,Continuous,0.18,1,CI/SfB 68
+IfcDistributionChamberElement,,FUEL,,,element,,M-53----E-_FuelEquipment,150,Continuous,0.18,1,CI/SfB 53
+IfcDistributionChamberElement,,GAS,,,element,,M-54----E-_GasEquipment,150,Continuous,0.18,1,CI/SfB 54
+IfcDistributionChamberElement,,HAZARDOUS,,,element,,M-53----E-_ChemicalEquipment,150,Continuous,0.18,1,CI/SfB 53
+IfcDistributionChamberElement,,HEATING,,,element,,M-56----E-_HeatingEquipment,150,Continuous,0.18,1,CI/SfB 56
+IfcDistributionChamberElement,,OIL,,,element,,M-53----E-_FuelEquipment,150,Continuous,0.18,1,CI/SfB 53
+IfcDistributionChamberElement,,RAINWATER,,,element,,P-52----E-_RainwaterEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcDistributionChamberElement,,REFRIGERATION,,,element,,M-55----E-_RefrigerationEquipment,150,Continuous,0.18,1,CI/SfB 55
+IfcDistributionChamberElement,,SEWAGE,,,element,,P-52----E-_SewageEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcDistributionChamberElement,,STORMWATER,,,element,,P-52----E-_RainwaterEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcDistributionChamberElement,,VACUUM,,,element,,P-54----E-_VacuumEquipment,130,Continuous,0.18,1,CI/SfB 54
+IfcDistributionChamberElement,,VENT,,,element,,P-52----E-_VentEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcDistributionChamberElement,,WASTEWATER,,,element,,P-52----E-_SewageEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcDistributionChamberElement,,WATERSUPPLY,,,element,,P-53----E-_ColdWaterEquipment,130,Continuous,0.18,1,CI/SfB 53
+IfcDistributionControlElement,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcDistributionElement,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcDistributionFlowElement,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcDoor,,,,,element,,A-32----E-_InternalOpening,7,Continuous,0.18,1,CI/SfB 32
+IfcDoor,,,FALSE,,element,,A-32----E-_InternalOpening,7,Continuous,0.18,1,CI/SfB 32
+IfcDoor,,,TRUE,,element,,A-31----E-_ExternalOpening,7,Continuous,0.18,1,CI/SfB 31
+IfcDuctFitting,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcDuctFitting,,AIRCONDITIONING,,,element,,M-57----E-_AirConditioning,150,Continuous,0.18,1,CI/SfB 57
+IfcDuctFitting,,EXHAUST,,,element,,M-57----E-_Exhaust,150,Continuous,0.18,1,CI/SfB 57
+IfcDuctFitting,,VENTILATION,,,element,,M-57----E-_Ventilation,150,Continuous,0.18,1,CI/SfB 57
+IfcDuctSegment,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcDuctSegment,,AIRCONDITIONING,,,element,,M-57----E-_AirConditioning,150,Continuous,0.18,1,CI/SfB 57
+IfcDuctSegment,,EXHAUST,,,element,,M-57----E-_Exhaust,150,Continuous,0.18,1,CI/SfB 57
+IfcDuctSegment,,VENTILATION,,,element,,M-57----E-_Ventilation,150,Continuous,0.18,1,CI/SfB 57
+IfcDuctSilencer,,,,,element,,M-57----E-_AirConditioning,150,Continuous,0.18,1,CI/SfB 57
+IfcEarthworksElement,,,,,element,,C-------E-_Unsorted,94,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcEarthworksFill,,,,,element,,C-------E-_Unsorted,94,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcElectricAppliance,,,,,element,,E-62----E-_Power,10,Continuous,0.18,1,CI/SfB 62
+IfcElectricDistributionBoard,,,,,element,,E-61----E-_ElectricalSupply,10,Continuous,0.18,1,CI/SfB 61
+IfcElectricFlowStorageDevice,,,,,element,,E-------E-_Unsorted,10,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcElectricFlowTreatmentDevice,,,,,element,,E-------E-_Unsorted,10,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcElectricGenerator,,,,,element,,E-61----E-_ElectricalSupply,10,Continuous,0.18,1,CI/SfB 61
+IfcElectricMotor,,,,,element,,E-62----E-_Power,10,Continuous,0.18,1,CI/SfB 62
+IfcElectricTimeControl,,,,,element,,E-------E-_Unsorted,10,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcElementAssembly,,,,,element,,A-------E-_Unsorted,7,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcEnergyConversionDevice,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcEngine,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcEvaporativeCooler,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcEvaporator,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcExternalSpatialElement,,,,,element,,A-------A-_Space,7,Continuous,0.18,0,No element code
+IfcFan,,,,,element,,M-57----E-_AirConditioning,150,Continuous,0.18,1,CI/SfB 57
+IfcFastener,,,,,element,,S-------E-_Unsorted,40,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcFilter,,,,,element,,M-57----E-_AirConditioning,150,Continuous,0.18,1,CI/SfB 57
+IfcFireSuppressionTerminal,,,,,element,,F-68----E-_Protection,1,Continuous,0.18,1,CI/SfB 68
+IfcFlowController,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcFlowFitting,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcFlowInstrument,,,,,element,,E-------E-_Unsorted,10,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcFlowMeter,,,,,element,,P-------E-_Unsorted,130,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcFlowMeter,,CHEMICAL,,,element,,M-53----E-_Chemical,150,Continuous,0.18,1,CI/SfB 53
+IfcFlowMeter,,CHILLEDWATER,,,element,,M-55----E-_ChilledWater,150,Continuous,0.18,1,CI/SfB 55
+IfcFlowMeter,,COMPRESSEDAIR,,,element,,M-54----E-_CompressedAir,150,Continuous,0.18,1,CI/SfB 54
+IfcFlowMeter,,CONDENSERWATER,,,element,,M-55----E-_CondenserWater,150,Continuous,0.18,1,CI/SfB 55
+IfcFlowMeter,,DISPOSAL,,,element,,P-52----E-_Sewage,130,Continuous,0.18,1,CI/SfB 52
+IfcFlowMeter,,DOMESTICCOLDWATER,,,element,,P-53----E-_ColdWater,130,Continuous,0.18,1,CI/SfB 53
+IfcFlowMeter,,DOMESTICHOTWATER,,,element,,P-53----E-_HotWater,130,Continuous,0.18,1,CI/SfB 53
+IfcFlowMeter,,DRAINAGE,,,element,,P-52----E-_Drainage,130,Continuous,0.18,1,CI/SfB 52
+IfcFlowMeter,,FIREPROTECTION,,,element,,F-68----E-_FireWater,1,Continuous,0.18,1,CI/SfB 68
+IfcFlowMeter,,FUEL,,,element,,M-53----E-_Fuel,150,Continuous,0.18,1,CI/SfB 53
+IfcFlowMeter,,GAS,,,element,,M-54----E-_Gas,150,Continuous,0.18,1,CI/SfB 54
+IfcFlowMeter,,HAZARDOUS,,,element,,M-53----E-_Chemical,150,Continuous,0.18,1,CI/SfB 53
+IfcFlowMeter,,HEATING,,,element,,M-56----E-_Heating,150,Continuous,0.18,1,CI/SfB 56
+IfcFlowMeter,,OIL,,,element,,M-53----E-_Fuel,150,Continuous,0.18,1,CI/SfB 53
+IfcFlowMeter,,RAINWATER,,,element,,P-52----E-_Rainwater,130,Continuous,0.18,1,CI/SfB 52
+IfcFlowMeter,,REFRIGERATION,,,element,,M-55----E-_Refrigeration,150,Continuous,0.18,1,CI/SfB 55
+IfcFlowMeter,,SEWAGE,,,element,,P-52----E-_Sewage,130,Continuous,0.18,1,CI/SfB 52
+IfcFlowMeter,,STORMWATER,,,element,,P-52----E-_Rainwater,130,Continuous,0.18,1,CI/SfB 52
+IfcFlowMeter,,VACUUM,,,element,,P-54----E-_Vacuum,130,Continuous,0.18,1,CI/SfB 54
+IfcFlowMeter,,VENT,,,element,,P-52----E-_Vent,130,Continuous,0.18,1,CI/SfB 52
+IfcFlowMeter,,WASTEWATER,,,element,,P-52----E-_Sewage,130,Continuous,0.18,1,CI/SfB 52
+IfcFlowMeter,,WATERSUPPLY,,,element,,P-53----E-_ColdWater,130,Continuous,0.18,1,CI/SfB 53
+IfcFlowMovingDevice,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcFlowSegment,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcFlowStorageDevice,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcFlowTerminal,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcFlowTreatmentDevice,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcFooting,,,,,element,,S-16----E-_Foundation,40,Continuous,0.18,1,CI/SfB 16
+IfcFurnishingElement,,,,,element,,I-82----E-_Furniture,210,Continuous,0.18,1,CI/SfB 82
+IfcFurniture,,,,,element,,I-82----E-_Furniture,210,Continuous,0.18,1,CI/SfB 82
+IfcGeographicElement,,,,,element,,L-90----E-_ExternalWorks,96,Continuous,0.18,1,CI/SfB 90
+IfcGeomodel,,,,,element,,C-------E-_Unsorted,94,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcGeoslice,,,,,element,,C-------E-_Unsorted,94,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcGeotechnicalStratum,,,,,element,,C-------E-_Unsorted,94,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcHeatExchanger,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcHumidifier,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcImpactProtectionDevice,,,,,element,,A-------E-_Unsorted,7,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcInterceptor,,,,,element,,P-52----E-_Drainage,130,Continuous,0.18,1,CI/SfB 52
+IfcJunctionBox,,,,,element,,E-61----E-_ElectricalSupply,10,Continuous,0.18,1,CI/SfB 61
+IfcKerb,,,,,element,,C-90----E-_ExternalWorks,94,Continuous,0.18,1,CI/SfB 90
+IfcLamp,,,,,element,,E-63----E-_Lighting,10,Continuous,0.18,1,CI/SfB 63
+IfcLightFixture,,,,,element,,E-63----E-_Lighting,10,Continuous,0.18,1,CI/SfB 63
+IfcLiquidTerminal,,,,,element,,P-53----E-_LiquidSupply,130,Continuous,0.18,1,CI/SfB 53
+IfcMechanicalFastener,,,,,element,,S-------E-_Unsorted,40,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcMedicalDevice,,,,,element,,P-------E-_Unsorted,130,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcMember,,,,,element,,S-28----E-_Frame,40,Continuous,0.18,1,CI/SfB 28
+IfcMobileTelecommunicationsAppliance,,,,,element,,T-64----E-_Communications,30,Continuous,0.18,1,CI/SfB 64
+IfcMooringDevice,,,,,element,,C-------E-_Unsorted,94,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcMotorConnection,,,,,element,,E-------E-_Unsorted,10,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcNavigationElement,,,,,element,,C-------E-_Unsorted,94,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcOutlet,,,,,element,,E-62----E-_Power,10,Continuous,0.18,1,CI/SfB 62
+IfcPavement,,,,,element,,C-90----E-_ExternalWorks,94,Continuous,0.18,1,CI/SfB 90
+IfcPile,,,,,element,,S-17----E-_Pile,40,Continuous,0.18,1,CI/SfB 17
+IfcPipeFitting,,,,,element,,P-------E-_Unsorted,130,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcPipeFitting,,CHEMICAL,,,element,,M-53----E-_Chemical,150,Continuous,0.18,1,CI/SfB 53
+IfcPipeFitting,,CHILLEDWATER,,,element,,M-55----E-_ChilledWater,150,Continuous,0.18,1,CI/SfB 55
+IfcPipeFitting,,COMPRESSEDAIR,,,element,,M-54----E-_CompressedAir,150,Continuous,0.18,1,CI/SfB 54
+IfcPipeFitting,,CONDENSERWATER,,,element,,M-55----E-_CondenserWater,150,Continuous,0.18,1,CI/SfB 55
+IfcPipeFitting,,DISPOSAL,,,element,,P-52----E-_Sewage,130,Continuous,0.18,1,CI/SfB 52
+IfcPipeFitting,,DOMESTICCOLDWATER,,,element,,P-53----E-_ColdWater,130,Continuous,0.18,1,CI/SfB 53
+IfcPipeFitting,,DOMESTICHOTWATER,,,element,,P-53----E-_HotWater,130,Continuous,0.18,1,CI/SfB 53
+IfcPipeFitting,,DRAINAGE,,,element,,P-52----E-_Drainage,130,Continuous,0.18,1,CI/SfB 52
+IfcPipeFitting,,FIREPROTECTION,,,element,,F-68----E-_FireWater,1,Continuous,0.18,1,CI/SfB 68
+IfcPipeFitting,,FUEL,,,element,,M-53----E-_Fuel,150,Continuous,0.18,1,CI/SfB 53
+IfcPipeFitting,,GAS,,,element,,M-54----E-_Gas,150,Continuous,0.18,1,CI/SfB 54
+IfcPipeFitting,,HAZARDOUS,,,element,,M-53----E-_Chemical,150,Continuous,0.18,1,CI/SfB 53
+IfcPipeFitting,,HEATING,,,element,,M-56----E-_Heating,150,Continuous,0.18,1,CI/SfB 56
+IfcPipeFitting,,OIL,,,element,,M-53----E-_Fuel,150,Continuous,0.18,1,CI/SfB 53
+IfcPipeFitting,,RAINWATER,,,element,,P-52----E-_Rainwater,130,Continuous,0.18,1,CI/SfB 52
+IfcPipeFitting,,REFRIGERATION,,,element,,M-55----E-_Refrigeration,150,Continuous,0.18,1,CI/SfB 55
+IfcPipeFitting,,SEWAGE,,,element,,P-52----E-_Sewage,130,Continuous,0.18,1,CI/SfB 52
+IfcPipeFitting,,STORMWATER,,,element,,P-52----E-_Rainwater,130,Continuous,0.18,1,CI/SfB 52
+IfcPipeFitting,,VACUUM,,,element,,P-54----E-_Vacuum,130,Continuous,0.18,1,CI/SfB 54
+IfcPipeFitting,,VENT,,,element,,P-52----E-_Vent,130,Continuous,0.18,1,CI/SfB 52
+IfcPipeFitting,,WASTEWATER,,,element,,P-52----E-_Sewage,130,Continuous,0.18,1,CI/SfB 52
+IfcPipeFitting,,WATERSUPPLY,,,element,,P-53----E-_ColdWater,130,Continuous,0.18,1,CI/SfB 53
+IfcPipeSegment,,,,,element,,P-------E-_Unsorted,130,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcPipeSegment,,CHEMICAL,,,element,,M-53----E-_Chemical,150,Continuous,0.18,1,CI/SfB 53
+IfcPipeSegment,,CHILLEDWATER,,,element,,M-55----E-_ChilledWater,150,Continuous,0.18,1,CI/SfB 55
+IfcPipeSegment,,COMPRESSEDAIR,,,element,,M-54----E-_CompressedAir,150,Continuous,0.18,1,CI/SfB 54
+IfcPipeSegment,,CONDENSERWATER,,,element,,M-55----E-_CondenserWater,150,Continuous,0.18,1,CI/SfB 55
+IfcPipeSegment,,DISPOSAL,,,element,,P-52----E-_Sewage,130,Continuous,0.18,1,CI/SfB 52
+IfcPipeSegment,,DOMESTICCOLDWATER,,,element,,P-53----E-_ColdWater,130,Continuous,0.18,1,CI/SfB 53
+IfcPipeSegment,,DOMESTICHOTWATER,,,element,,P-53----E-_HotWater,130,Continuous,0.18,1,CI/SfB 53
+IfcPipeSegment,,DRAINAGE,,,element,,P-52----E-_Drainage,130,Continuous,0.18,1,CI/SfB 52
+IfcPipeSegment,,FIREPROTECTION,,,element,,F-68----E-_FireWater,1,Continuous,0.18,1,CI/SfB 68
+IfcPipeSegment,,FUEL,,,element,,M-53----E-_Fuel,150,Continuous,0.18,1,CI/SfB 53
+IfcPipeSegment,,GAS,,,element,,M-54----E-_Gas,150,Continuous,0.18,1,CI/SfB 54
+IfcPipeSegment,,HAZARDOUS,,,element,,M-53----E-_Chemical,150,Continuous,0.18,1,CI/SfB 53
+IfcPipeSegment,,HEATING,,,element,,M-56----E-_Heating,150,Continuous,0.18,1,CI/SfB 56
+IfcPipeSegment,,OIL,,,element,,M-53----E-_Fuel,150,Continuous,0.18,1,CI/SfB 53
+IfcPipeSegment,,RAINWATER,,,element,,P-52----E-_Rainwater,130,Continuous,0.18,1,CI/SfB 52
+IfcPipeSegment,,REFRIGERATION,,,element,,M-55----E-_Refrigeration,150,Continuous,0.18,1,CI/SfB 55
+IfcPipeSegment,,SEWAGE,,,element,,P-52----E-_Sewage,130,Continuous,0.18,1,CI/SfB 52
+IfcPipeSegment,,STORMWATER,,,element,,P-52----E-_Rainwater,130,Continuous,0.18,1,CI/SfB 52
+IfcPipeSegment,,VACUUM,,,element,,P-54----E-_Vacuum,130,Continuous,0.18,1,CI/SfB 54
+IfcPipeSegment,,VENT,,,element,,P-52----E-_Vent,130,Continuous,0.18,1,CI/SfB 52
+IfcPipeSegment,,WASTEWATER,,,element,,P-52----E-_Sewage,130,Continuous,0.18,1,CI/SfB 52
+IfcPipeSegment,,WATERSUPPLY,,,element,,P-53----E-_ColdWater,130,Continuous,0.18,1,CI/SfB 53
+IfcPlate,,,,,element,,A-------E-_Unsorted,7,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcProjectionElement,,,,,element,,A-------E-_Unsorted,7,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcProtectiveDevice,,,,,element,,E-61----E-_ElectricalSupply,10,Continuous,0.18,1,CI/SfB 61
+IfcProtectiveDeviceTrippingUnit,,,,,element,,E-------E-_Unsorted,10,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcPump,,,,,element,,P-------E-_Unsorted,130,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcPump,,CHEMICAL,,,element,,M-53----E-_ChemicalEquipment,150,Continuous,0.18,1,CI/SfB 53
+IfcPump,,CHILLEDWATER,,,element,,M-55----E-_ChilledWaterEquipment,150,Continuous,0.18,1,CI/SfB 55
+IfcPump,,COMPRESSEDAIR,,,element,,M-54----E-_CompressedAirEquipment,150,Continuous,0.18,1,CI/SfB 54
+IfcPump,,CONDENSERWATER,,,element,,M-55----E-_CondenserWaterEquipment,150,Continuous,0.18,1,CI/SfB 55
+IfcPump,,DISPOSAL,,,element,,P-52----E-_SewageEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcPump,,DOMESTICCOLDWATER,,,element,,P-53----E-_ColdWaterEquipment,130,Continuous,0.18,1,CI/SfB 53
+IfcPump,,DOMESTICHOTWATER,,,element,,P-53----E-_HotWaterEquipment,130,Continuous,0.18,1,CI/SfB 53
+IfcPump,,DRAINAGE,,,element,,P-52----E-_DrainageEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcPump,,FIREPROTECTION,,,element,,F-68----E-_FireWaterEquipment,1,Continuous,0.18,1,CI/SfB 68
+IfcPump,,FUEL,,,element,,M-53----E-_FuelEquipment,150,Continuous,0.18,1,CI/SfB 53
+IfcPump,,GAS,,,element,,M-54----E-_GasEquipment,150,Continuous,0.18,1,CI/SfB 54
+IfcPump,,HAZARDOUS,,,element,,M-53----E-_ChemicalEquipment,150,Continuous,0.18,1,CI/SfB 53
+IfcPump,,HEATING,,,element,,M-56----E-_HeatingEquipment,150,Continuous,0.18,1,CI/SfB 56
+IfcPump,,OIL,,,element,,M-53----E-_FuelEquipment,150,Continuous,0.18,1,CI/SfB 53
+IfcPump,,RAINWATER,,,element,,P-52----E-_RainwaterEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcPump,,REFRIGERATION,,,element,,M-55----E-_RefrigerationEquipment,150,Continuous,0.18,1,CI/SfB 55
+IfcPump,,SEWAGE,,,element,,P-52----E-_SewageEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcPump,,STORMWATER,,,element,,P-52----E-_RainwaterEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcPump,,VACUUM,,,element,,P-54----E-_VacuumEquipment,130,Continuous,0.18,1,CI/SfB 54
+IfcPump,,VENT,,,element,,P-52----E-_VentEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcPump,,WASTEWATER,,,element,,P-52----E-_SewageEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcPump,,WATERSUPPLY,,,element,,P-53----E-_ColdWaterEquipment,130,Continuous,0.18,1,CI/SfB 53
+IfcRail,,,,,element,,C-------E-_Unsorted,94,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcRailing,,,,,element,,A-34----E-_Balustrade,7,Continuous,0.18,1,CI/SfB 34
+IfcRamp,,,,,element,,A-24----E-_Stair,7,Continuous,0.18,1,CI/SfB 24
+IfcRampFlight,,,,,element,,A-24----E-_Stair,7,Continuous,0.18,1,CI/SfB 24
+IfcReinforcedSoil,,,,,element,,C-------E-_Unsorted,94,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcReinforcingBar,,,,,element,,S-------E-_Unsorted,40,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcReinforcingMesh,,,,,element,,S-------E-_Unsorted,40,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcRoof,,,,,element,,A-27----E-_Roof,7,Continuous,0.18,1,CI/SfB 27
+IfcSanitaryTerminal,,,,,element,,A-74----E-_Sanitary,7,Continuous,0.18,1,CI/SfB 74
+IfcSensor,,,,,element,,E-------E-_Unsorted,10,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcShadingDevice,,,,,element,,A-------E-_Unsorted,7,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcSign,,,,,element,,A-------E-_Unsorted,7,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcSignal,,,,,element,,C-------E-_Unsorted,94,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcSite,,,,,element,,C-90----E-_ExternalWorks,94,Continuous,0.18,1,CI/SfB 90
+IfcSlab,,,,,element,,S-23----E-_Floor,40,Continuous,0.18,1,CI/SfB 23
+IfcSlab,ROOF,,,,element,,S-27----E-_Roof,40,Continuous,0.18,1,CI/SfB 27
+IfcSolarDevice,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcSpace,,,,,element,,A-------A-_Space,7,Continuous,0.18,0,No element code
+IfcSpaceHeater,,,,,element,,M-56----E-_SpaceHeating,150,Continuous,0.18,1,CI/SfB 56
+IfcSpatialZone,,,,,element,,A-------A-_Space,7,Continuous,0.18,0,No element code
+IfcStackTerminal,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcStair,,,,,element,,A-24----E-_Stair,7,Continuous,0.18,1,CI/SfB 24
+IfcStairFlight,,,,,element,,A-24----E-_Stair,7,Continuous,0.18,1,CI/SfB 24
+IfcSurfaceFeature,,,,,element,,A-------E-_Unsorted,7,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcSwitchingDevice,,,,,element,,E-62----E-_Power,10,Continuous,0.18,1,CI/SfB 62
+IfcSystemFurnitureElement,,,,,element,,I-82----E-_Furniture,210,Continuous,0.18,1,CI/SfB 82
+IfcTank,,,,,element,,P-------E-_Unsorted,130,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcTank,,CHEMICAL,,,element,,M-53----E-_ChemicalEquipment,150,Continuous,0.18,1,CI/SfB 53
+IfcTank,,CHILLEDWATER,,,element,,M-55----E-_ChilledWaterEquipment,150,Continuous,0.18,1,CI/SfB 55
+IfcTank,,COMPRESSEDAIR,,,element,,M-54----E-_CompressedAirEquipment,150,Continuous,0.18,1,CI/SfB 54
+IfcTank,,CONDENSERWATER,,,element,,M-55----E-_CondenserWaterEquipment,150,Continuous,0.18,1,CI/SfB 55
+IfcTank,,DISPOSAL,,,element,,P-52----E-_SewageEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcTank,,DOMESTICCOLDWATER,,,element,,P-53----E-_ColdWaterEquipment,130,Continuous,0.18,1,CI/SfB 53
+IfcTank,,DOMESTICHOTWATER,,,element,,P-53----E-_HotWaterEquipment,130,Continuous,0.18,1,CI/SfB 53
+IfcTank,,DRAINAGE,,,element,,P-52----E-_DrainageEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcTank,,FIREPROTECTION,,,element,,F-68----E-_FireWaterEquipment,1,Continuous,0.18,1,CI/SfB 68
+IfcTank,,FUEL,,,element,,M-53----E-_FuelEquipment,150,Continuous,0.18,1,CI/SfB 53
+IfcTank,,GAS,,,element,,M-54----E-_GasEquipment,150,Continuous,0.18,1,CI/SfB 54
+IfcTank,,HAZARDOUS,,,element,,M-53----E-_ChemicalEquipment,150,Continuous,0.18,1,CI/SfB 53
+IfcTank,,HEATING,,,element,,M-56----E-_HeatingEquipment,150,Continuous,0.18,1,CI/SfB 56
+IfcTank,,OIL,,,element,,M-53----E-_FuelEquipment,150,Continuous,0.18,1,CI/SfB 53
+IfcTank,,RAINWATER,,,element,,P-52----E-_RainwaterEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcTank,,REFRIGERATION,,,element,,M-55----E-_RefrigerationEquipment,150,Continuous,0.18,1,CI/SfB 55
+IfcTank,,SEWAGE,,,element,,P-52----E-_SewageEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcTank,,STORMWATER,,,element,,P-52----E-_RainwaterEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcTank,,VACUUM,,,element,,P-54----E-_VacuumEquipment,130,Continuous,0.18,1,CI/SfB 54
+IfcTank,,VENT,,,element,,P-52----E-_VentEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcTank,,WASTEWATER,,,element,,P-52----E-_SewageEquipment,130,Continuous,0.18,1,CI/SfB 52
+IfcTank,,WATERSUPPLY,,,element,,P-53----E-_ColdWaterEquipment,130,Continuous,0.18,1,CI/SfB 53
+IfcTendon,,,,,element,,S-------E-_Unsorted,40,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcTendonAnchor,,,,,element,,S-------E-_Unsorted,40,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcTendonConduit,,,,,element,,S-------E-_Unsorted,40,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcTrackElement,,,,,element,,C-------E-_Unsorted,94,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcTransformer,,,,,element,,E-61----E-_ElectricalSupply,10,Continuous,0.18,1,CI/SfB 61
+IfcTransportElement,,,,,element,,A-66----E-_Transport,7,Continuous,0.18,1,CI/SfB 66
+IfcTubeBundle,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcUnitaryControlElement,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcUnitaryEquipment,,,,,element,,M-57----E-_AirConditioning,150,Continuous,0.18,1,CI/SfB 57
+IfcValve,,,,,element,,P-------E-_Unsorted,130,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcValve,,CHEMICAL,,,element,,M-53----E-_Chemical,150,Continuous,0.18,1,CI/SfB 53
+IfcValve,,CHILLEDWATER,,,element,,M-55----E-_ChilledWater,150,Continuous,0.18,1,CI/SfB 55
+IfcValve,,COMPRESSEDAIR,,,element,,M-54----E-_CompressedAir,150,Continuous,0.18,1,CI/SfB 54
+IfcValve,,CONDENSERWATER,,,element,,M-55----E-_CondenserWater,150,Continuous,0.18,1,CI/SfB 55
+IfcValve,,DISPOSAL,,,element,,P-52----E-_Sewage,130,Continuous,0.18,1,CI/SfB 52
+IfcValve,,DOMESTICCOLDWATER,,,element,,P-53----E-_ColdWater,130,Continuous,0.18,1,CI/SfB 53
+IfcValve,,DOMESTICHOTWATER,,,element,,P-53----E-_HotWater,130,Continuous,0.18,1,CI/SfB 53
+IfcValve,,DRAINAGE,,,element,,P-52----E-_Drainage,130,Continuous,0.18,1,CI/SfB 52
+IfcValve,,FIREPROTECTION,,,element,,F-68----E-_FireWater,1,Continuous,0.18,1,CI/SfB 68
+IfcValve,,FUEL,,,element,,M-53----E-_Fuel,150,Continuous,0.18,1,CI/SfB 53
+IfcValve,,GAS,,,element,,M-54----E-_Gas,150,Continuous,0.18,1,CI/SfB 54
+IfcValve,,HAZARDOUS,,,element,,M-53----E-_Chemical,150,Continuous,0.18,1,CI/SfB 53
+IfcValve,,HEATING,,,element,,M-56----E-_Heating,150,Continuous,0.18,1,CI/SfB 56
+IfcValve,,OIL,,,element,,M-53----E-_Fuel,150,Continuous,0.18,1,CI/SfB 53
+IfcValve,,RAINWATER,,,element,,P-52----E-_Rainwater,130,Continuous,0.18,1,CI/SfB 52
+IfcValve,,REFRIGERATION,,,element,,M-55----E-_Refrigeration,150,Continuous,0.18,1,CI/SfB 55
+IfcValve,,SEWAGE,,,element,,P-52----E-_Sewage,130,Continuous,0.18,1,CI/SfB 52
+IfcValve,,STORMWATER,,,element,,P-52----E-_Rainwater,130,Continuous,0.18,1,CI/SfB 52
+IfcValve,,VACUUM,,,element,,P-54----E-_Vacuum,130,Continuous,0.18,1,CI/SfB 54
+IfcValve,,VENT,,,element,,P-52----E-_Vent,130,Continuous,0.18,1,CI/SfB 52
+IfcValve,,WASTEWATER,,,element,,P-52----E-_Sewage,130,Continuous,0.18,1,CI/SfB 52
+IfcValve,,WATERSUPPLY,,,element,,P-53----E-_ColdWater,130,Continuous,0.18,1,CI/SfB 53
+IfcVehicle,,,,,element,,C-------E-_Unsorted,94,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcVibrationDamper,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcVibrationIsolator,,,,,element,,M-------E-_Unsorted,150,Continuous,0.18,1,Unsorted: no CI/SfB code assigned
+IfcVirtualElement,,,,,element,,A-------A-_NoPlot,8,Continuous,0.18,0,No element code
+IfcWall,,,,,element,,A-22----E-_InternalWall,7,Continuous,0.18,1,CI/SfB 22
+IfcWall,,,FALSE,,element,,A-22----E-_InternalWall,7,Continuous,0.18,1,CI/SfB 22
+IfcWall,,,TRUE,,element,,A-21----E-_ExternalWall,7,Continuous,0.18,1,CI/SfB 21
+IfcWall,,,FALSE,,hatch,,A-22----H-_InternalWall,7,Continuous,0.09,1,CI/SfB 22 hatch
+IfcWall,,,TRUE,,hatch,,A-21----H-_ExternalWall,7,Continuous,0.09,1,CI/SfB 21 hatch
+IfcWall,,,,,subdivision,,A-------E-_LayerLines,7,Continuous,0.05,1,Lines between material layers
+IfcWallStandardCase,,,,,element,,A-22----E-_InternalWall,7,Continuous,0.18,1,As IfcWall: CI/SfB 22
+IfcWallStandardCase,,,FALSE,,element,,A-22----E-_InternalWall,7,Continuous,0.18,1,As IfcWall: CI/SfB 22
+IfcWallStandardCase,,,TRUE,,element,,A-21----E-_ExternalWall,7,Continuous,0.18,1,As IfcWall: CI/SfB 21
+IfcWallStandardCase,,,FALSE,,hatch,,A-22----H-_InternalWall,7,Continuous,0.09,1,As IfcWall: CI/SfB 22 hatch
+IfcWallStandardCase,,,TRUE,,hatch,,A-21----H-_ExternalWall,7,Continuous,0.09,1,As IfcWall: CI/SfB 21 hatch
+IfcWallStandardCase,,,,,subdivision,,A-------E-_LayerLines,7,Continuous,0.05,1,As IfcWall: Lines between material layers
+IfcWasteTerminal,,,,,element,,P-52----E-_Drainage,130,Continuous,0.18,1,CI/SfB 52
+IfcWindow,,,,,element,,A-31----E-_ExternalOpening,7,Continuous,0.18,1,CI/SfB 31
+*,,,,,hatch,,A-------H-_Hatch,8,Continuous,0.09,1,

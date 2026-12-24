@@ -1,0 +1,242 @@
+ifc_class,predefined_type,system,is_external,view,kind,role,layer,color,linetype,lineweight,plot,description
+IfcActuator,,,,,element,,{class},7,Continuous,0.09,1,
+IfcActuator,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcAirTerminal,,,,,element,,{class},7,Continuous,0.09,1,
+IfcAirTerminal,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcAirTerminalBox,,,,,element,,{class},7,Continuous,0.09,1,
+IfcAirTerminalBox,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcAirToAirHeatRecovery,,,,,element,,{class},7,Continuous,0.09,1,
+IfcAirToAirHeatRecovery,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcAlarm,,,,,element,,{class},7,Continuous,0.09,1,
+IfcAlarm,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcAnnotation,,,,,dimension,,IfcAnnotation_Dimension,3,Continuous,0.09,1,
+IfcAnnotation,,,,,element,,{class},7,Continuous,0.09,1,
+IfcAnnotation,,,,,noplot,,Annotation_noplot,5,Continuous,0.09,0,
+IfcAnnotation,,,,,text,,IfcAnnotation_Text,1,Continuous,0.13,1,
+IfcAudioVisualAppliance,,,,,element,,{class},7,Continuous,0.09,1,
+IfcAudioVisualAppliance,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcBeam,,,,,element,,{class},7,Continuous,0.09,1,
+IfcBearing,,,,,element,,{class},7,Continuous,0.09,1,
+IfcBoiler,,,,,element,,{class},7,Continuous,0.09,1,
+IfcBoiler,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcBorehole,,,,,element,,{class},7,Continuous,0.09,1,
+IfcBuildingElementPart,,,,,element,,{class},7,Continuous,0.09,1,
+IfcBuildingElementProxy,,,,,element,,{class},7,Continuous,0.09,1,
+IfcBuiltElement,,,,,element,,{class},7,Continuous,0.09,1,
+IfcBuiltElement,,,,,element,overhead,{class}_Overhead,2,Dashed,0.09,1,Building fabric above the cut plane
+IfcBurner,,,,,element,,{class},7,Continuous,0.09,1,
+IfcBurner,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcCableCarrierFitting,,,,,element,,{class},7,Continuous,0.09,1,
+IfcCableCarrierFitting,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcCableCarrierSegment,,,,,element,,{class},7,Continuous,0.09,1,
+IfcCableCarrierSegment,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcCableFitting,,,,,element,,{class},7,Continuous,0.09,1,
+IfcCableFitting,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcCableSegment,,,,,element,,{class},7,Continuous,0.09,1,
+IfcCableSegment,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcCaissonFoundation,,,,,element,,{class},7,Continuous,0.09,1,
+IfcChiller,,,,,element,,{class},7,Continuous,0.09,1,
+IfcChiller,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcChimney,,,,,element,,{class},7,Continuous,0.09,1,
+IfcCivilElement,,,,,element,,{class},7,Continuous,0.09,1,
+IfcCoil,,,,,element,,{class},7,Continuous,0.09,1,
+IfcCoil,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcColumn,,,,,element,,{class},7,Continuous,0.09,1,
+IfcCommunicationsAppliance,,,,,element,,{class},7,Continuous,0.09,1,
+IfcCommunicationsAppliance,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcCompressor,,,,,element,,{class},7,Continuous,0.09,1,
+IfcCompressor,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcCondenser,,,,,element,,{class},7,Continuous,0.09,1,
+IfcCondenser,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcController,,,,,element,,{class},7,Continuous,0.09,1,
+IfcController,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcConveyorSegment,,,,,element,,{class},7,Continuous,0.09,1,
+IfcConveyorSegment,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcCooledBeam,,,,,element,,{class},7,Continuous,0.09,1,
+IfcCooledBeam,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcCoolingTower,,,,,element,,{class},7,Continuous,0.09,1,
+IfcCoolingTower,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcCourse,,,,,element,,{class},7,Continuous,0.09,1,
+IfcCovering,,,,,element,,{class},6,Continuous,0.09,1,
+IfcCurtainWall,,,,,element,,{class},7,Continuous,0.09,1,
+IfcDamper,,,,,element,,{class},7,Continuous,0.09,1,
+IfcDamper,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcDeepFoundation,,,,,element,,{class},7,Continuous,0.09,1,
+IfcDiscreteAccessory,,,,,element,,{class},7,Continuous,0.09,1,
+IfcDistributionBoard,,,,,element,,{class},7,Continuous,0.09,1,
+IfcDistributionBoard,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcDistributionChamberElement,,,,,element,,{class},7,Continuous,0.09,1,
+IfcDistributionChamberElement,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcDistributionControlElement,,,,,element,,{class},7,Continuous,0.09,1,
+IfcDistributionControlElement,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcDistributionElement,,,,,element,,{class},7,Continuous,0.09,1,
+IfcDistributionElement,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcDistributionFlowElement,,,,,element,,{class},7,Continuous,0.09,1,
+IfcDistributionFlowElement,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcDoor,,,,,element,,{class},4,Continuous,0.09,1,
+IfcDuctFitting,,,,,element,,{class},7,Continuous,0.09,1,
+IfcDuctFitting,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcDuctSegment,,,,,element,,{class},7,Continuous,0.09,1,
+IfcDuctSegment,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcDuctSilencer,,,,,element,,{class},7,Continuous,0.09,1,
+IfcDuctSilencer,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcEarthworksElement,,,,,element,,{class},7,Continuous,0.09,1,
+IfcEarthworksFill,,,,,element,,{class},7,Continuous,0.09,1,
+IfcElectricAppliance,,,,,element,,{class},7,Continuous,0.09,1,
+IfcElectricAppliance,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcElectricDistributionBoard,,,,,element,,{class},7,Continuous,0.09,1,
+IfcElectricDistributionBoard,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcElectricFlowStorageDevice,,,,,element,,{class},7,Continuous,0.09,1,
+IfcElectricFlowStorageDevice,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcElectricFlowTreatmentDevice,,,,,element,,{class},7,Continuous,0.09,1,
+IfcElectricFlowTreatmentDevice,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcElectricGenerator,,,,,element,,{class},7,Continuous,0.09,1,
+IfcElectricGenerator,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcElectricMotor,,,,,element,,{class},7,Continuous,0.09,1,
+IfcElectricMotor,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcElectricTimeControl,,,,,element,,{class},7,Continuous,0.09,1,
+IfcElectricTimeControl,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcElementAssembly,,,,,element,,{class},7,Continuous,0.09,1,
+IfcEnergyConversionDevice,,,,,element,,{class},7,Continuous,0.09,1,
+IfcEnergyConversionDevice,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcEngine,,,,,element,,{class},7,Continuous,0.09,1,
+IfcEngine,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcEvaporativeCooler,,,,,element,,{class},7,Continuous,0.09,1,
+IfcEvaporativeCooler,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcEvaporator,,,,,element,,{class},7,Continuous,0.09,1,
+IfcEvaporator,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcExternalSpatialElement,,,,,element,,{class},7,Continuous,0.09,0,
+IfcFan,,,,,element,,{class},7,Continuous,0.09,1,
+IfcFan,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcFastener,,,,,element,,{class},7,Continuous,0.09,1,
+IfcFilter,,,,,element,,{class},7,Continuous,0.09,1,
+IfcFilter,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcFireSuppressionTerminal,,,,,element,,{class},7,Continuous,0.09,1,
+IfcFireSuppressionTerminal,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcFlowController,,,,,element,,{class},7,Continuous,0.09,1,
+IfcFlowController,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcFlowFitting,,,,,element,,{class},7,Continuous,0.09,1,
+IfcFlowFitting,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcFlowInstrument,,,,,element,,{class},7,Continuous,0.09,1,
+IfcFlowInstrument,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcFlowMeter,,,,,element,,{class},7,Continuous,0.09,1,
+IfcFlowMeter,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcFlowMovingDevice,,,,,element,,{class},7,Continuous,0.09,1,
+IfcFlowMovingDevice,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcFlowSegment,,,,,element,,{class},7,Continuous,0.09,1,
+IfcFlowSegment,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcFlowStorageDevice,,,,,element,,{class},7,Continuous,0.09,1,
+IfcFlowStorageDevice,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcFlowTerminal,,,,,element,,{class},7,Continuous,0.09,1,
+IfcFlowTerminal,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcFlowTreatmentDevice,,,,,element,,{class},7,Continuous,0.09,1,
+IfcFlowTreatmentDevice,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcFooting,,,,,element,,{class},7,Continuous,0.09,1,
+IfcFurnishingElement,,,,,element,,{class},7,Continuous,0.09,1,
+IfcFurniture,,,,,element,,{class},8,Continuous,0.09,1,
+IfcGeographicElement,,,,,element,,{class},7,Continuous,0.09,1,
+IfcGeomodel,,,,,element,,{class},7,Continuous,0.09,1,
+IfcGeoslice,,,,,element,,{class},7,Continuous,0.09,1,
+IfcGeotechnicalStratum,,,,,element,,{class},7,Continuous,0.09,1,
+IfcHeatExchanger,,,,,element,,{class},7,Continuous,0.09,1,
+IfcHeatExchanger,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcHumidifier,,,,,element,,{class},7,Continuous,0.09,1,
+IfcHumidifier,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcImpactProtectionDevice,,,,,element,,{class},7,Continuous,0.09,1,
+IfcInterceptor,,,,,element,,{class},7,Continuous,0.09,1,
+IfcInterceptor,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcJunctionBox,,,,,element,,{class},7,Continuous,0.09,1,
+IfcJunctionBox,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcKerb,,,,,element,,{class},7,Continuous,0.09,1,
+IfcLamp,,,,,element,,{class},7,Continuous,0.09,1,
+IfcLamp,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcLightFixture,,,,,element,,{class},7,Continuous,0.09,1,
+IfcLightFixture,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcLiquidTerminal,,,,,element,,{class},7,Continuous,0.09,1,
+IfcLiquidTerminal,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcMechanicalFastener,,,,,element,,{class},7,Continuous,0.09,1,
+IfcMedicalDevice,,,,,element,,{class},7,Continuous,0.09,1,
+IfcMedicalDevice,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcMember,,,,,element,,{class},7,Continuous,0.09,1,
+IfcMobileTelecommunicationsAppliance,,,,,element,,{class},7,Continuous,0.09,1,
+IfcMobileTelecommunicationsAppliance,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcMooringDevice,,,,,element,,{class},7,Continuous,0.09,1,
+IfcMotorConnection,,,,,element,,{class},7,Continuous,0.09,1,
+IfcMotorConnection,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcNavigationElement,,,,,element,,{class},7,Continuous,0.09,1,
+IfcOutlet,,,,,element,,{class},7,Continuous,0.09,1,
+IfcOutlet,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcPavement,,,,,element,,{class},7,Continuous,0.09,1,
+IfcPile,,,,,element,,{class},7,Continuous,0.09,1,
+IfcPipeFitting,,,,,element,,{class},7,Continuous,0.09,1,
+IfcPipeFitting,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcPipeSegment,,,,,element,,{class},7,Continuous,0.09,1,
+IfcPipeSegment,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcPlate,,,,,element,,{class},7,Continuous,0.09,1,
+IfcProjectionElement,,,,,element,,{class},7,Continuous,0.09,1,
+IfcProtectiveDevice,,,,,element,,{class},7,Continuous,0.09,1,
+IfcProtectiveDevice,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcProtectiveDeviceTrippingUnit,,,,,element,,{class},7,Continuous,0.09,1,
+IfcProtectiveDeviceTrippingUnit,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcPump,,,,,element,,{class},7,Continuous,0.09,1,
+IfcPump,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcRail,,,,,element,,{class},7,Continuous,0.09,1,
+IfcRailing,,,,,element,,{class},3,Continuous,0.09,1,
+IfcRamp,,,,,element,,{class},3,Continuous,0.09,1,
+IfcRampFlight,,,,,element,,{class},7,Continuous,0.09,1,
+IfcReinforcedSoil,,,,,element,,{class},7,Continuous,0.09,1,
+IfcReinforcingBar,,,,,element,,{class},7,Continuous,0.09,1,
+IfcReinforcingMesh,,,,,element,,{class},7,Continuous,0.09,1,
+IfcRoof,,,,,element,,{class},7,Continuous,0.09,1,
+IfcSanitaryTerminal,,,,,element,,{class},252,Continuous,0.09,1,
+IfcSanitaryTerminal,,*,,,element,,{class}_{system},252,Continuous,0.09,1,Per distribution system
+IfcSensor,,,,,element,,{class},7,Continuous,0.09,1,
+IfcSensor,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcShadingDevice,,,,,element,,{class},7,Continuous,0.09,1,
+IfcSign,,,,,element,,{class},7,Continuous,0.09,1,
+IfcSignal,,,,,element,,{class},7,Continuous,0.09,1,
+IfcSignal,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcSite,,,,,element,,{class},7,Continuous,0.09,1,
+IfcSlab,,,,,element,,{class},8,Continuous,0.09,1,
+IfcSolarDevice,,,,,element,,{class},7,Continuous,0.09,1,
+IfcSolarDevice,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcSpace,,,,,element,,{class},7,Continuous,0.09,0,
+IfcSpaceHeater,,,,,element,,{class},7,Continuous,0.09,1,
+IfcSpaceHeater,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcSpatialZone,,,,,element,,{class},7,Continuous,0.09,0,
+IfcStackTerminal,,,,,element,,{class},7,Continuous,0.09,1,
+IfcStackTerminal,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcStair,,,,,element,,{class},3,Continuous,0.15,1,
+IfcStairFlight,,,,,element,,{class},3,Continuous,0.15,1,
+IfcSurfaceFeature,,,,,element,,{class},7,Continuous,0.09,1,
+IfcSwitchingDevice,,,,,element,,{class},7,Continuous,0.09,1,
+IfcSwitchingDevice,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcSystemFurnitureElement,,,,,element,,{class},7,Continuous,0.09,1,
+IfcTank,,,,,element,,{class},7,Continuous,0.09,1,
+IfcTank,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcTendon,,,,,element,,{class},7,Continuous,0.09,1,
+IfcTendonAnchor,,,,,element,,{class},7,Continuous,0.09,1,
+IfcTendonConduit,,,,,element,,{class},7,Continuous,0.09,1,
+IfcTrackElement,,,,,element,,{class},7,Continuous,0.09,1,
+IfcTransformer,,,,,element,,{class},7,Continuous,0.09,1,
+IfcTransformer,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcTransportElement,,,,,element,,{class},7,Continuous,0.09,1,
+IfcTubeBundle,,,,,element,,{class},7,Continuous,0.09,1,
+IfcTubeBundle,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcUnitaryControlElement,,,,,element,,{class},7,Continuous,0.09,1,
+IfcUnitaryControlElement,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcUnitaryEquipment,,,,,element,,{class},7,Continuous,0.09,1,
+IfcUnitaryEquipment,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcValve,,,,,element,,{class},7,Continuous,0.09,1,
+IfcValve,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcVehicle,,,,,element,,{class},7,Continuous,0.09,1,
+IfcVibrationDamper,,,,,element,,{class},7,Continuous,0.09,1,
+IfcVibrationIsolator,,,,,element,,{class},7,Continuous,0.09,1,
+IfcVirtualElement,,,,,element,,{class},7,Continuous,0.09,0,
+IfcWall,,,,,element,,{class},7,Continuous,0.09,1,
+IfcWall,,,,,subdivision,,IfcWall_LayersSubdivision,7,Continuous,0.05,1,Lines between material layers
+IfcWallStandardCase,,,,,element,,{class},7,Continuous,0.09,1,
+IfcWasteTerminal,,,,,element,,{class},7,Continuous,0.09,1,
+IfcWasteTerminal,,*,,,element,,{class}_{system},7,Continuous,0.09,1,Per distribution system
+IfcWindow,,,,,element,,{class},4,Continuous,0.09,1,
+*,,,,,hatch,,{class}_Hatches,254,Continuous,0.09,1,Per material: {class}_Hatches_{material}
